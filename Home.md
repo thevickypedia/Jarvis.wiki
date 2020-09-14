@@ -8,6 +8,7 @@ I created this very simple bot to act like Jarvis. With the current state of thi
 * wikipedia/get info/search/fact(s)/information - Gets facts from Wikipedia using wiki api
 * website/webpage/.com/.in/.co.uk - Opens up the webpage you want in google chrome
 * portfolio - Gets your investment details from Robinhood
+* open/apps/app - Opens any installed app
 * date - Gets the current date
 * time - Gets the current time
 
