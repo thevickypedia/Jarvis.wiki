@@ -9,4 +9,15 @@ I created this very simple bot to act like Jarvis. With the current state of thi
 * date - Gets the current date
 * time - Gets the current time
 
-#### Note: Currently Jarvis works only on Mac and Linux OS
+#### Notes:
+- Currently Jarvis works only on Mac and Linux OS
+- If you want Jarvis to to speak the weather info, you need an api key from [OpenWeatherMap](https://openweathermap.org/)
+- If you want Jarvis to to speak today's news, you need an api key from [News API](https://newsapi.org/docs/client-libraries/python)
+- If you want Jarvis to to speak your investment details, you need to have a [Robinhood](https://robinhood.com/) account and follow the below steps for authentication purpose.
+    - Login to your Robinhood Web App.
+    - Go to Account -> Settings or click [me](https://robinhood.com/account/settings)
+    - Turn on Two-Factor Authentication.
+    - Select “Authentication App”
+    - Click “Can’t Scan It?”, and copy the 16-character QR code.
+
+*The API keys can be generated for free once you sign up except for Robinhood, which you know how it works. If not probably you shouldn't be using it.*
