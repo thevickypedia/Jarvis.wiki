@@ -1,19 +1,26 @@
 # Welcome to the Jarvis' wiki!
 
-I created this very simple bot to act like Jarvis. With the current state of things, Jarvis can recognize and respond to keywords like,
+I created a virtual bot to act like Jarvis. With the current state of things, Jarvis can recognize and respond to keywords like,
 
 #### Keywords:
 * weather/temperature - Gets the weather information for your location (tracks location using your IP)
+* news/latest - Gets the news update from fox news (news source can be changed in the news() function)
+* investment/stock/share(s)/portfolio - Gets your investment details using Robinhood api (Refer [notes](https://github.com/thevickypedia/Jarvis/wiki/Home/#notes) for setup)
 * system configuration - Gets your system hard drive
 * wikipedia/get info/search/fact(s)/information - Gets facts from Wikipedia using wiki api
 * website/webpage/.com - Opens up the webpage you want in google chrome
-* portfolio - Gets your investment details from Robinhood
 * open/apps/app - Opens any installed app
 * date - Gets the current date
 * time - Gets the current time
+* report/good morning - Speaks the current date, time, weather and latest news.
+* repeat - Repeats what ever it hears.
+
+#### Windows OS:
+- To run Jarvis(Friday) on a Windows OS, first install [anaconda](https://www.anaconda.com/products/individual) ([Reference](https://docs.anaconda.com/anaconda/install/windows/)), and make sure ```pip3``` command works in your ```cmd```
+- For some reason voice module #7 doesn't work on windows, so I have switched Jarvis to Friday.
+- Friday has dedicated options for windows with more to be added in the future. With current state of things, Friday will not be able to open any apps on Windows OS.
 
 #### Notes:
-- Currently Jarvis works only on Mac and Linux OS
 - If you want Jarvis to to speak the weather info, you need an api key from [OpenWeatherMap](https://openweathermap.org/)
 - If you want Jarvis to to speak today's news, you need an api key from [News API](https://newsapi.org/docs/client-libraries/python)
 - If you want Jarvis to to speak your investment details, you need to have a [Robinhood](https://robinhood.com/) account and follow the below steps for authentication purpose.
