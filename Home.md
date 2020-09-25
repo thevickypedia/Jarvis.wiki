@@ -39,6 +39,6 @@ I created a virtual bot to act like Jarvis. With the current state of things, Ja
 - ```api_key``` - Store OpenWeatherMap API key
 - ```news_api``` - News api key
 - ```user```, ```pass```, ```qr``` - Robinhood Username (```user```), Password (```pass```) and QR (```qr```) code 
-- ```icloud_pass``` - Password for your iCloud account
+- ```icloud_user```, ```icloud_pass``` - Password for your iCloud account
 
 *Please note that these environment variables are required only if you need the mentioned features. If not ```Jarvis``` can simply without those.*
