@@ -3,15 +3,18 @@
 I created a virtual bot to act like Jarvis. With the current state of things, Jarvis can recognize and respond to keywords like,
 
 #### Keywords:
+* chat bot - Initiates chatter bot (currently doesn't support Windows OS)
+* locate - Locates your iPhone and also provides options to ring the phone and enable lost mode.
+* location - Gets your current location
 * weather/temperature - Gets the weather information for your location (tracks location using your IP)
 * news/latest - Gets the news update from fox news (news source can be changed in the news() function)
 * investment/stock/share(s)/portfolio - Gets your investment details using Robinhood api (Refer [notes](https://github.com/thevickypedia/Jarvis/wiki/Home/#notes) for setup)
 * system configuration - Gets your system hard drive
 * wikipedia/get info/search/fact(s)/information - Gets facts from Wikipedia using wiki api
 * website/webpage/.com - Opens up the webpage you want in google chrome
-* open/apps/app - Opens any installed app
-* date - Gets the current date
-* time - Gets the current time
+* launch/apps/app - Opens any installed app
+* today's date/current date - Gets the current date
+* current time - Gets the current time
 * report/good morning - Speaks the current date, time, weather and latest news.
 * repeat - Repeats what ever it hears.
 
@@ -21,9 +24,9 @@ I created a virtual bot to act like Jarvis. With the current state of things, Ja
 - Friday has dedicated options for windows with more to be added in the future. With current state of things, Friday will not be able to open any apps on Windows OS.
 
 #### Notes:
-- If you want Jarvis to to speak the weather info, you need an api key from [OpenWeatherMap](https://openweathermap.org/)
-- If you want Jarvis to to speak today's news, you need an api key from [News API](https://newsapi.org/docs/client-libraries/python)
-- If you want Jarvis to to speak your investment details, you need to have a [Robinhood](https://robinhood.com/) account and follow the below steps for authentication purpose.
+- If you want Jarvis to speak the weather info, you need an api key from [OpenWeatherMap](https://openweathermap.org/)
+- If you want Jarvis to speak today's news, you need an api key from [News API](https://newsapi.org/docs/client-libraries/python)
+- If you want Jarvis to speak your investment details, you need to have a [Robinhood](https://robinhood.com/) account and follow the below steps for authentication purpose.
     - Login to your Robinhood Web App.
     - Go to Account -> Settings or click [me](https://robinhood.com/account/settings)
     - Turn on Two-Factor Authentication.
@@ -33,9 +36,9 @@ I created a virtual bot to act like Jarvis. With the current state of things, Ja
 *The API keys can be generated for free once you sign up except for Robinhood, which you know how it works. If not probably you shouldn't be using it.*
 
 #### Environment Variables:
-- ```key``` - Use a keyword here using which you can make Jarvis recognize that it is you.
 - ```api_key``` - Store OpenWeatherMap API key
 - ```news_api``` - News api key
-- ```u```, ```p```, ```q``` - Robinhood Username (```u```), Password (```p```) and QR (```q```) code 
+- ```user```, ```pass```, ```qr``` - Robinhood Username (```user```), Password (```pass```) and QR (```qr```) code 
+- ```icloud_pass``` - Password for your iCloud account
 
 *Please note that these environment variables are required only if you need the mentioned features. If not ```Jarvis``` can simply without those.*
