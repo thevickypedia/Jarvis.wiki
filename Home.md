@@ -20,6 +20,15 @@ I created a virtual bot to act like Jarvis. With the current state of things, Ja
 * report/good morning - Speaks the current date, time, weather and latest news.
 * repeat - Repeats what ever it hears.
 
+#### Environment Variables:
+- `api_key` - OpenWeatherMap API key
+- `news_api` - News api key
+- `user`, `pass`, `qr` - Robinhood Username (`user`), Password (`pass`) and QR (`qr`) code 
+- `icloud_user`, `icloud_pass` - iCloud credentials. Add `recovery=<RECOVERY_PHONE_NUMBER>` if you like to activate theft mode.
+- `gmail_user`, `gmail_pass` - Gmail credentials. Requires access to [less secure apps](https://myaccount.google.com/lesssecureapps) or [app specific access](https://support.google.com/accounts/answer/185833) can also be enabled.
+
+*Please note that these environment variables are required only if you need the mentioned features. If not `Jarvis` can work with less features.*
+
 #### Windows OS:
 - To run Jarvis(Friday) on a Windows OS, first install [anaconda](https://www.anaconda.com/products/individual) ([Reference](https://docs.anaconda.com/anaconda/install/windows/)), and make sure ```pip3``` command works in your ```cmd```
 - For some reason voice module #7 doesn't work on windows, so I have switched Jarvis to Friday.
@@ -36,12 +45,3 @@ I created a virtual bot to act like Jarvis. With the current state of things, Ja
     - Click “Can’t Scan It?”, and copy the 16-character QR code.
 
 *The API keys can be generated for free once you sign up except for Robinhood, which you know how it works. If not probably you shouldn't be using it.*
-
-#### Environment Variables:
-- `api_key` - OpenWeatherMap API key
-- `news_api` - News api key
-- `user`, `pass`, `qr` - Robinhood Username (`user`), Password (`pass`) and QR (`qr`) code 
-- `icloud_user`, `icloud_pass` - iCloud credentials. Add `recovery=<RECOVERY_PHONE_NUMBER>` if you like to activate theft mode.
-- `gmail_user`, `gmail_pass` - Gmail credentials. Requires access to [less secure apps](https://myaccount.google.com/lesssecureapps) or [app specific access](https://support.google.com/accounts/answer/185833) can also be enabled.
-
-*Please note that these environment variables are required only if you need the mentioned features. If not `Jarvis` can simply without those.*
