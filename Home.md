@@ -3,6 +3,8 @@
 I created a virtual bot to act like Jarvis. With the current state of things, Jarvis can recognize and respond to keywords like,
 
 #### Keywords:
+* play/songs/music - Scans your Music folder for .mp3 and plays them (uses Windows Media Player by default for Windows OS)
+* email(s)/mail(s) - Looks for unread emails in your gmail account and speaks the sender and subject line alone.
 * chat bot - Initiates chatter bot (currently doesn't support Windows OS)
 * locate - Locates your iPhone and also provides options to ring the phone and enable lost mode.
 * location - Gets your current location
@@ -36,9 +38,10 @@ I created a virtual bot to act like Jarvis. With the current state of things, Ja
 *The API keys can be generated for free once you sign up except for Robinhood, which you know how it works. If not probably you shouldn't be using it.*
 
 #### Environment Variables:
-- ```api_key``` - Store OpenWeatherMap API key
-- ```news_api``` - News api key
-- ```user```, ```pass```, ```qr``` - Robinhood Username (```user```), Password (```pass```) and QR (```qr```) code 
-- ```icloud_user```, ```icloud_pass``` - Password for your iCloud account
+- `api_key` - OpenWeatherMap API key
+- `news_api` - News api key
+- `user`, `pass`, `qr` - Robinhood Username (`user`), Password (`pass`) and QR (`qr`) code 
+- `icloud_user`, `icloud_pass` - iCloud credentials. Add `recovery=<RECOVERY_PHONE_NUMBER>` if you like to activate theft mode.
+- `gmail_user`, `gmail_pass` - Gmail credentials. Requires access to [less secure apps](https://myaccount.google.com/lesssecureapps) or [app specific access](https://support.google.com/accounts/answer/185833) can also be enabled.
 
-*Please note that these environment variables are required only if you need the mentioned features. If not ```Jarvis``` can simply without those.*
+*Please note that these environment variables are required only if you need the mentioned features. If not `Jarvis` can simply without those.*
