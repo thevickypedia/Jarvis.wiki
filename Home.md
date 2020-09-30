@@ -3,6 +3,11 @@
 I created a virtual bot to act like Jarvis. With the current state of things, Jarvis can recognize and respond to keywords like,
 
 #### Keywords:
+* create a new database - Creates a database named tasks.db for TO-DO
+* add a new task - Adds a new item and category as a task in your todo (Also tells if you it is a duplicate)
+* remove/delete items - Removes existing tasks from DB.
+* what's my plan - Gets all the items in tasks table.
+* delete database - Deletes the entire database.
 * play/songs/music - Scans your Music folder for .mp3 and plays them (uses Windows Media Player by default for Windows OS)
 * email(s)/mail(s) - Looks for unread emails in your gmail account and speaks the sender and subject line alone.
 * chat bot - Initiates chatter bot (currently doesn't support Windows OS)
