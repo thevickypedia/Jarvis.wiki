@@ -35,9 +35,8 @@ I created a virtual bot to act like Jarvis. With the current state of things, Ja
 *Please note that these environment variables are required only if you need the mentioned features. If not `Jarvis` can work with less features.*
 
 #### Windows OS:
-- To run Jarvis(Friday) on a Windows OS, first install [anaconda](https://www.anaconda.com/products/individual) ([Reference](https://docs.anaconda.com/anaconda/install/windows/)), and make sure ```pip3``` command works in your ```cmd```
-- For some reason voice module #7 doesn't work on windows, so I have switched Jarvis to Friday.
-- Friday has dedicated options for windows with more to be added in the future. With current state of things, Friday lacks chatbot functionality due to version conflicts in requirements.
+- To run Jarvis on a Windows OS, make sure `pip3` command works in your `cmd`
+- With current state of things, Jarvis lacks chatbot functionality due to version conflicts in requirements.
 
 #### Notes:
 - If you want Jarvis to speak the weather info, you need an api key from [OpenWeatherMap](https://openweathermap.org/)
