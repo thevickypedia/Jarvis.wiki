@@ -3,6 +3,8 @@
 I created a virtual bot to act like Jarvis. With the current state of things, Jarvis can recognize and respond to keywords like,
 
 #### Keywords:
+* stop/turn off alarm - Shows the list of alarms on screen and deletes the one requested
+* alarm/wake me - Sets an alarm with the desired time, AM or PM is mandatory
 * distance/far/miles - Gets you the distance between two places or distance from your location to a particular place.
 * create a new database - Creates a database named tasks.db for TO-DO
 * add a new task - Adds a new item and category as a task in your todo (Also tells if you it is a duplicate)
