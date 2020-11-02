@@ -3,8 +3,11 @@
 I created a virtual bot to act like Jarvis. With the current state of things, Jarvis can recognize and respond to keywords like,
 
 #### Features:
+Jarvis works by automatically detecting the Operating System it is being run, so all you have to do is to run the right [`installs file`](https://github.com/thevickypedia/Jarvis/tree/master/lib) in the lib directory.
+
 **Jarvis can:**
 - If anything apart from the below is requested, Jarvis uses google's `Places API` to match the requested phrase and suggest options. If the requested phrase doesn't resolve on `Places API`, it then uses google search engine parser to get results for the phrase. If anything beyond that, Jarvis will launch a google search on your default browser.
+*  Shutdown your PC
 *  Put itself on sentry mode and wait to hear back from the user to wake up
 *  Take notes and saves it to a notes.txt file
 *  Tell a joke
