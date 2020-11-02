@@ -1,4 +1,4 @@
-# Welcome to the Jarvis' wiki!
+# Everything Jarvis
 
 I created a virtual bot to act like Jarvis. With the current state of things, Jarvis can recognize and respond to keywords like,
 
@@ -50,5 +50,6 @@ I created a virtual bot to act like Jarvis. With the current state of things, Ja
     - Turn on Two-Factor Authentication.
     - Select “Authentication App”
     - Click “Can’t Scan It?”, and copy the 16-character QR code.
+- Jarvis uses a pre-trained model for punctuations. The model file comes from my S3 bucket, which Jarvis downloads automatically when the file is not found.
 
 *The API keys can be generated for free once you sign up except for Robinhood, which you know how it works. If not probably you shouldn't be using it.*
