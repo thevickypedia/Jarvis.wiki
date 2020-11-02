@@ -41,6 +41,8 @@ I created a virtual bot to act like Jarvis. With the current state of things, Ja
 - `user`, `pass`, `qr` - Robinhood Username (`user`), Password (`pass`) and QR (`qr`) code 
 - `icloud_user`, `icloud_pass` - iCloud credentials. Add `recovery=<RECOVERY_PHONE_NUMBER>` if you like to activate theft mode.
 - `gmail_user`, `gmail_pass` - Gmail credentials. Requires access to [less secure apps](https://myaccount.google.com/lesssecureapps) or [app specific access](https://support.google.com/accounts/answer/185833) can also be enabled.
+- `remind` - Phone number to which reminders would be sent.
+- `maps_api` - For phrases that do not match existing features.
 
 *Please note that these environment variables are required only if you need the mentioned features. If not `Jarvis` can work with less features.*
 
