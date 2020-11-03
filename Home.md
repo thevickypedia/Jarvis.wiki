@@ -31,7 +31,7 @@ Jarvis works by automatically detecting the Operating System it is being run, so
 *  Get your investment details using Robinhood api (Refer [notes](https://github.com/thevickypedia/Jarvis/wiki/Home/#notes) for setup)
 *  Get your system hard drive
 *  Get facts from Wikipedia using wiki api
-*  Open up the webpage you want in google chrome
+*  Open up the webpage you want in your default browser
 *  Open any installed app
 *  Get the current date
 *  Get the current time
