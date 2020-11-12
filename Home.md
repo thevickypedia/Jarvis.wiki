@@ -7,10 +7,12 @@ Jarvis works by automatically detecting the Operating System it is being run, so
 
 **Jarvis can:**
 - If anything apart from the below is requested, Jarvis uses google's `Places API` to match the requested phrase and suggest options. If the requested phrase doesn't resolve on `Places API`, it then uses google search engine parser to get results for the phrase. If anything beyond that, Jarvis will launch a google search on your default browser.
-*  Shutdown your PC
-*  Put itself on sentry mode and wait to hear back from the user to wake up
+
+*  Control your TV
+*  Send a text message to most US based cell numbers
 *  Take notes and saves it to a notes.txt file
 *  Tell a joke
+*  Tell the number of repositories on your GitHub and clone a particular one
 *  Print the list of google home devices in your IP range
 *  Set up a reminder at a said time and sends a message to your phone at the said time
 *  Show the list of alarms on screen and deletes the one requested
@@ -35,8 +37,12 @@ Jarvis works by automatically detecting the Operating System it is being run, so
 *  Open any installed app
 *  Get the current date
 *  Get the current time
-*  Speak the current date, time, weather and latest news.
-*  Repeat what ever it hears.
+*  Speak the current date, time, weather and latest news
+*  Open a google search for any query
+*  Repeat what ever it hears
+*  Shutdown your PC
+*  Respond to most basic conversations
+*  Put itself on sentry mode and wait to hear back from the user to wake up
 
 #### Environment Variables:
 - `api_key` - OpenWeatherMap API key
