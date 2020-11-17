@@ -77,12 +77,12 @@ Jarvis works by automatically detecting the Operating System it is being run, so
     - Create a parent directory named `train` and create more sub directories with the name of a people within the parent directory `train`
     - Now drop the images directly within the sub directories named after each person
 - Try to keep the images as light as possible (which means both the display and file size of each image)
-    - Reduced image size don't affect the accuracy as the facial recognition script as it converts each image into a pixel matrix
+    - Reduced image size will not affect the accuracy as the facial recognition script converts each image into a pixel matrix
     - Reduced image size and display area can actually help in faster scanning and recognition
 - Make good of the tolerance level in the face recognition [script](https://github.com/thevickypedia/Jarvis/blob/master/facial_recognition.py#L12)
     - The learning_rate can be switched to match your needs
     - Learning rate generally depends on the clarity of the images stored and the lighting at which it was taken
-    - Try to avoid images with low resolution to maintain an adequate learning rate
+    - Try to avoid images with _very low_ resolution to maintain an adequate learning rate
     - Lower the learning rate, higher the tolerance level (which means the lower you go on learning rate, the stricter or perhaps more accurate matching it does)
     - Leeman's terms: 
         - Increased learning_rate: Exact to No match
