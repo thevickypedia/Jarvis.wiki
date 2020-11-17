@@ -8,6 +8,8 @@ Jarvis works by automatically detecting the Operating System it is being run, so
 **Jarvis can:**
 - If anything apart from the below is requested, Jarvis uses google's `Places API` to match the requested phrase and suggest options. If the requested phrase doesn't resolve on `Places API`, it then uses google search engine parser to get results for the phrase. If anything beyond that, Jarvis will launch a google search on your default browser.
 
+*  Facial recognition and detection. Click [here](https://github.com/thevickypedia/Jarvis/wiki/Home/_edit#facial-recognition) to read the setup instructions
+*  Increase or decrease master volume of your machine via voice commands
 *  Control your TV
 *  Send a text message to most US based cell numbers
 *  Take notes and saves it to a notes.txt file
@@ -69,5 +71,22 @@ Jarvis works by automatically detecting the Operating System it is being run, so
     - Select “Authentication App”
     - Click “Can’t Scan It?”, and copy the 16-character QR code.
 - Jarvis uses a pre-trained model for punctuations. The model file comes from my S3 bucket, which is downloaded automatically when the file is not found.
+
+#### Facial Recognition:
+- For this feature to work, a little bit of setup is required.
+    - Create a parent directory named `train` and create more sub directories with the name of a people within the parent directory `train`
+    - Now drop the images directly within the sub directories named after each person
+- Try to keep the images as light as possible (which means both the display and file size of each image)
+    - Reduced image size don't affect the accuracy as the facial recognition script as it converts each image into a pixel matrix
+    - Reduced image size and display area can actually help in faster scanning and recognition
+- Make good of the tolerance level in the face recognition [script](https://github.com/thevickypedia/Jarvis/blob/master/facial_recognition.py#L12)
+    - The learning_rate can be switched to match your needs
+    - Learning rate generally depends on the clarity of the images stored and the lighting at which it was taken
+    - Try to avoid images with low resolution to maintain an adequate learning rate
+    - Lower the learning rate, higher the tolerance level (which means the lower you go on learning rate, the stricter or perhaps more accurate matching it does)
+    - Leeman's terms: 
+        - Increased learning_rate: Exact to No match
+        - Decreased learning_rate: Incorrect to close match
+        - 0.5 - 0.7 should suffice in most cases though
 
 *The API keys can be generated for free once you sign up except for Robinhood, which you know how it works. If not probably you shouldn't be using it.*
