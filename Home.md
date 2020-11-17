@@ -76,6 +76,8 @@ Jarvis works by automatically detecting the Operating System it is being run, so
 - For this feature to work, a little bit of setup is required.
     - Create a parent directory named `train` and create more sub directories with the name of a people within the parent directory `train`
     - Now drop the images directly within the sub directories named after each person
+    - Please note that even if the sub directories are not added, the face_recognition script is written in a way that it can learn from unrecognized/new faces by storing them with named sub directories within `train`.
+    - The camera id has been made dynamic so that it can choose the camera automatically.
 - Try to keep the images as light as possible (which means both the display and file size of each image)
     - Reduced image size will not affect the accuracy as the facial recognition script converts each image into a pixel matrix
     - Reduced image size and display area can actually help in faster scanning and recognition
