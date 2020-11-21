@@ -5,6 +5,10 @@ I created a virtual bot to act like Jarvis. With the current state of things, Ja
 #### Features:
 Jarvis works by automatically detecting the Operating System it is being run, so all you have to do is to run the right [`installs file`](https://github.com/thevickypedia/Jarvis/tree/master/lib) following the instructions. Some of the key features require API keys but they can be generated for free. Currently Jarvis uses icloud API to track the current location but will soon be replaced with a more handy option.
 
+*  Jarvis is programmed to perform self-recoveries in case of most common exceptions. This includes
+    - `RecursionError` - during repeated function calls. Note::By default the `recursionlimit()` is set to 10 times the default limit. 
+    - `Fatal Python error::Cannot recover from stack overflow` - during stuck thread. Jarvis will reboot himself after making 1500 calls to `sentry_mode()` changing the PID which resets the thread count.
+
 **Jarvis can:**
 - If anything apart from the below is requested, Jarvis uses google's `Places API` to match the requested phrase and suggest options. If the requested phrase doesn't resolve on `Places API`, it then uses google search engine parser to get results for the phrase. If anything beyond that, Jarvis will launch a google search on your default browser.
 
