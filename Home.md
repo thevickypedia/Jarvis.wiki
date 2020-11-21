@@ -1,9 +1,9 @@
 # Everything Jarvis
 
-I created a virtual bot to act like Jarvis. With the current state of things, Jarvis can recognize and respond to keywords like,
+I created a virtual bot to act like Jarvis. With the current state of things, Jarvis can recognize conversations and respond accordingly. Jarvis uses specific [keywords](https://github.com/thevickypedia/Jarvis/blob/master/helper_functions/keywords.py#L1) to trigger the respective function which performs a specific task. It is not 100% fool proof but most of the common errors are caught and responses are configured accordingly.
 
 #### Features:
-Jarvis works by automatically detecting the Operating System it is being run, so all you have to do is to run the right [`installs file`](https://github.com/thevickypedia/Jarvis/tree/master/lib) in the lib directory.
+Jarvis works by automatically detecting the Operating System it is being run, so all you have to do is to run the right [`installs file`](https://github.com/thevickypedia/Jarvis/tree/master/lib) following the instructions. Some of the key features require API keys but they can be generated for free. Currently Jarvis uses icloud API to track the current location but will soon be replaced with a more handy option.
 
 **Jarvis can:**
 - If anything apart from the below is requested, Jarvis uses google's `Places API` to match the requested phrase and suggest options. If the requested phrase doesn't resolve on `Places API`, it then uses google search engine parser to get results for the phrase. If anything beyond that, Jarvis will launch a google search on your default browser.
