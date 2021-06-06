@@ -1,6 +1,6 @@
 # Everything Jarvis
 
->📓 &nbsp; Wiki updated on May 28, 2021
+>📓 &nbsp; Wiki updated on June 6, 2021
 
 I created a virtual bot to act like Jarvis. With the current state of things, Jarvis can recognize conversations and respond accordingly. Jarvis uses specific [keywords](https://github.com/thevickypedia/Jarvis/blob/master/helper_functions/keywords.py#L1) to trigger the respective function which performs a specific task. It is not 100% fool proof but most of the common errors are caught and responses are configured accordingly.
 
@@ -14,7 +14,7 @@ Jarvis works by automatically detecting the Operating System it is being run, so
 **Jarvis can:**
 - If anything apart from the below is requested, Jarvis uses google's `Places API` to match the requested phrase and suggest options. If the requested phrase doesn't resolve on `Places API`, it then uses google search engine parser to get results for the phrase. If anything beyond that, Jarvis will launch a google search on your default browser.
 
-*  Facial recognition and detection. Click [here](https://github.com/thevickypedia/Jarvis/wiki/Home/_edit#facial-recognition) to read the setup instructions
+*  Facial recognition and detection. Click [here](https://github.com/thevickypedia/Jarvis/wiki#facial-recognition) to read the setup instructions
 *  Wish you on events/festivals and birthday (requires an env var. example: `birthday=01-January`)
 *  Guard the surroundings using face detection and audio recognition. Sends an email and SMS alert in case of an intruder
 *  Increase or decrease master volume of your machine via voice commands
@@ -102,7 +102,7 @@ Jarvis works by automatically detecting the Operating System it is being run, so
 - Try to keep the images as light as possible (which means both the display and file size of each image)
     - Reduced image size will not affect the accuracy as the facial recognition script converts each image into a pixel matrix
     - Reduced image size and display area can actually help in faster scanning and recognition
-- Make good of the tolerance level in the face recognition [script](https://github.com/thevickypedia/Jarvis/blob/master/facial_recognition.py#L12)
+- Make good of the tolerance level in the face recognition [script](https://github.com/thevickypedia/Jarvis/blob/master/helper_functions/facial_recognition.py#L11)
     - The learning_rate can be switched to match your needs
     - Learning rate generally depends on the clarity of the images stored and the lighting at which it was taken
     - Try to avoid images with _very low_ resolution to maintain an adequate learning rate
