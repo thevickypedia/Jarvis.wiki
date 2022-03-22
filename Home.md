@@ -1,117 +1,125 @@
 # Everything Jarvis
 
->📓 &nbsp; Wiki updated on August 2, 2021
+>📓 &nbsp; Wiki updated on March 21, 2022
 
-I created a virtual bot to act like Jarvis. With the current state of things, Jarvis can recognize conversations and respond accordingly. Jarvis uses specific [keywords](https://github.com/thevickypedia/Jarvis/blob/master/helper_functions/keywords.py#L1) to trigger the respective function which performs a specific task. It is not 100% fool proof but most of the common errors are caught and responses are configured accordingly.
+Jarvis uses specific [keywords](https://github.com/thevickypedia/Jarvis/blob/master/modules/conditions/keywords.py) to trigger the respective function which performs a specific task. It is not 100% fool proof but most of the common errors are caught and responses are configured accordingly.
+If there are any unexpected exceptions please [raise an issue](https://github.com/thevickypedia/Jarvis/issues/new).
 
-#### Features:
-Jarvis works by automatically detecting the Operating System it is being run, so all you have to do is to run the right [`installs file`](https://github.com/thevickypedia/Jarvis/tree/master/lib) following the instructions. Some of the key features require API keys but they can be generated for free. Currently Jarvis uses icloud API to track the current location but will soon be replaced with a more handy option.
+### Restrictions:
+Currently, runs only of macOS and Windows 10.
 
-*  Jarvis is programmed to perform self-recoveries in case of most common exceptions. This includes
-    - `RecursionError` - during repeated function calls.
-        > Note::By default the `recursionlimit()` is set to 10 times the default limit. 
+### Features:
+Jarvis works by automatically detecting the Operating System it is being run on, so all you have to do is to run the right [`installs script`](https://github.com/thevickypedia/Jarvis/tree/master/lib) following the [instructions](https://github.com/thevickypedia/Jarvis#setup).
+Some key features require API keys, but they can be generated for free.
 
-    - `Fatal Python error::Cannot recover from stack overflow` - during stuck thread. Jarvis will reboot himself after running 5000 times on `sentry_mode()` changing the PID which resets the thread count.
+#### Offline Communication with Jarvis:
+- Using Telegram:
+  1. A `Telegram` bot has to be created using `BotFather`
+  2. Token has to be added to the end var `BOT_TOKEN`
+  3. List of chat ids have to be added to the env var `BOT_CHAT_IDS`
+  4. List of bot users have to be added to the env var `BOT_USERS`
 
-**Jarvis can:**
-*  Facial recognition and detection. Click [here](https://github.com/thevickypedia/Jarvis/wiki#facial-recognition) to read the setup instructions
-*  Wish you on events/festivals and birthday (requires an env var. example: `birthday=01-January`)
-*  Guard the surroundings using face detection and audio recognition. Sends an email and SMS alert in case of an intruder
-*  Increase or decrease master volume of your machine via voice commands
-*  Locate, ring and enable lost mode on any of the user's apple devices
-*  Control smart lights in the same IP range
-*  Read outlook calendar and inform about meetings in the next 12 hours
-*  Tell public and private IP address of the running device
-*  Swap voices on demand
-*  Adjust Screen Brightness
-*  Tell system vitals including fan speed, CPU and GPU temperature and boot time
-*  Restart the running device and suggest a restart in case of high boot time
-*  Mount and Unmount volumes connected
-*  Trigger [personal_cloud](https://github.com/thevickypedia/personal_cloud) with secure username and password (generated during runtime) sent as SMS
-*  Scan local ip range to get all the devices connected - acts as IP feeder for smart lights and TV
-*  Tell random facts
-*  Random heads or tails
-*  Control your TV
-*  Can scan and connect/disconnect to near by bluetooth devices
-*  Send a text message to most US based cell numbers
-*  Take notes and saves it to a notes.txt file
-*  Tell a joke
-*  Tell the number of repositories on your GitHub and clone a particular one
-*  Print the list of google home devices in your IP range
-*  Set up a reminder at a said time and sends a message to your phone at the said time
-*  Show the list of alarms on screen and deletes the one requested
-*  Set an alarm with the desired time, AM or PM is mandatory
-*  Get you the distance between two places or distance from your location to a particular place
-*  Create a database named tasks.db for TO-DO
-*  Add a new item and category as a task in your todo (Also tells if you it is a duplicate)
-*  Remove existing tasks from DB
-*  Get all the items in tasks table
-*  Delete the entire database
-*  Scan your Music folder for .mp3 and plays them
-*  Look for unread emails in your gmail account and speaks the sender and subject line alone
-*  Initiate chatter bot
-*  Locate your iPhone and also provides options to ring the phone and enable lost mode
-*  Get your current location
-*  Get the weather information for your location (tracks location using your IP)
-*  Get the news update from fox news (news source can be changed in the news() function)
-*  Get your investment details using Robinhood api (Refer [notes](https://github.com/thevickypedia/Jarvis/wiki/Home/#notes) for setup)
-*  Get your system hard drive
-*  Get facts from Wikipedia using wiki api
-*  Open up the webpage you want in your default browser
-*  Open any application installed in running machine
-*  Get the current date and time
-*  Speak the current date, time, weather and latest news
-*  Open a google search for any query
-*  Repeat what ever it hears
-*  Shutdown the running device
-*  Respond to most basic conversations
-*  Put himself on sentry mode and wait to hear back from the user to wake up
+- Using `FastAPI`
+  1. Hosts the offline communicator on localhost.
+  2. Requires a port number added to the env var `OFFLINE_PORT`. Defaults to `4483`
+  3. Requires a password for authentication added to the env var `OFFLINE_PASS`. Defaults to `OfflineComm`
+
+* Lock, unlock, remote start/stop and set the AC temperature in any JLR (Jaguar Land Rover) vehicles.
+* Control any LG Web OS Television.
+* Guard the surroundings using face detection and audio recognition. Sends an email and SMS alert in case of an intruder.
+* Send a text message to most US based mobile numbers.
+* Facial recognition and detection. Click [here](https://github.com/thevickypedia/Jarvis/wiki#facial-recognition) to read the setup instructions.
+* Set up a reminder at a said time and send a message to your phone at the given time.
+* Set an alarm with the desired time.
+* Wish you on events/festivals and birthday using an env var.
+* Increase or decrease master volume of your machine via voice commands.
+* Locate, ring and enable lost mode on any of the user's Apple devices.
+* Control smart lights in the same IP range.
+* Read Outlook/Calendar and inform about meetings in the next 12 hours. _macOS only_
+* Tell public and private IP address of the running device.
+* Swap voices on demand.
+* Adjust Screen Brightness. _macOS only_
+* Tell system vitals including boot time, fan speed*, CPU and GPU temperature*. _macOS only_
+* Restart the running device and suggest a restart in case of high boot time.
+* Scan local ip range to get smart devices connected which acts as IP feeder for smart lights and TV.
+* Tell random facts.
+* Heads or Tails.
+* Can scan and connect/disconnect to nearby bluetooth devices.
+* Take notes and saves it to a notes.txt file.
+* Tell a joke.
+* Tell the number of repositories on your GitHub and clone a particular one.
+* Tell the list of google home devices in your IP range.
+* Get you the distance between two places or distance from your location to a particular place.
+* Create or remove tasks for todo lists.
+* Scan your Music folder for .mp3 and plays them on any smart devices in IP range.
+* Look for unread emails in your gmail account.
+* Get the weather information at any location.
+* Get the news update from fox-news.
+* Get your investment details using Robinhood API.
+* Get facts from Wikipedia using wiki api.
+* Open up the webpage you want in your default browser.
+* Open any application installed in running machine.
+* Get the current date and time.
+* Open a Google search for any query.
+* Shutdown/restart the running device.
+* Respond to most basic conversations.
 
 - If anything apart from the below is requested, Jarvis uses google's `Places API` to match the requested phrase and suggest options. If the requested phrase doesn't resolve on `Places API`, it then uses google search engine parser to get results for the phrase. If anything beyond that, Jarvis will launch a google search on your default browser.
 
 #### Environment Variables:
 
-###### Default args:
-     Used to retrieve the current location.
-- `icloud_user` - iCloud account username.
-- `icloud_pass` - iCloud account password.
+###### Default Args
+- **TITLE** - Title which Jarvis should address the user by. Defaults to `sir`
+- **NAME** - Name which Jarvis should address the user by. Defaults to `Vignesh`
+- **LEGACY_KEYWORDS** - List of wake words for legacy macOS. Defaults to `['jarvis']`
 
-###### Additional args:
-- `git_user` - GitHub Username
-- `git_pass` - GitHub Token
-- `weather_api` - API Key from [openweathermap](https://openweathermap.org/) 
-- `news_api` - API Key from [newsapi](https://newsapi.org/docs/client-libraries/python)
-- `maps_api` - API Key for maps from [google](https://developers.google.com/maps/documentation/maps-static/get-api-key)
-- `gmail_user` - Gmail account username to send and read emails.
-- `gmail_pass` - Gmail account password to send and read emails.
+###### [Offline communicator](https://github.com/thevickypedia/Jarvis/blob/master/executors/offline.py):**
+- **OFFLINE_PORT** - Port number to initiate offline communicator. Defaults to `4483`
+- **OFFLINE_PASS** - Secure phrase to authenticate offline requests. Defaults to `OfflineComm`
+
+###### Accurate Location: (Defaults to the location based on `Public IP` which is _approximate_)**
+- **ICLOUD_USER** - iCloud account username.
+- **ICLOUD_PASS** - iCloud account password.
+
+###### Features
+- `GIT_USER` - GitHub Username
+- `GIT_PASS` - GitHub Token
+- `WEATHER_API` - API Key from [openweathermap](https://openweathermap.org/) 
+- `NEWS_API` - API Key from [newsapi](https://newsapi.org/docs/client-libraries/python)
+- `MAPS_API` - API Key for maps from [google](https://developers.google.com/maps/documentation/maps-static/get-api-key)
+- `GMAIL_USER` - Gmail account username to send and read emails.
+- `GMAIL_PASS` - Gmail account password to send and read emails.
+- `ALT_GMAIL_USER` - Alternate gmail account username to send an SMS. (`gmail_user` can be re-used)
+- `ALT_GMAIL_PASS` - Alternate gmail account password to send an SMS. (`gmail_pass` can be re-used)
 > To read emails, access to [less secure apps](https://myaccount.google.com/lesssecureapps) or [app specific access](https://support.google.com/accounts/answer/185833) is required.
-- `robinhood_user` - Robinhood account username.
-- `robinhood_pass` - Robinhood account password.
-- `robinhood_qr` - Robinhood login [QR code](https://robinhood.com/account/settings)
-- `birthday` - Birth date in the format DD-MM - Example: `24-April`
-- `icloud_recovery` - Recovery phone number to activate lost mode on a target device - Example: `+11234567890`
-- `phone_number` - To send SMS from Jarvis - Example: `+11234567890`
-- `think_id` - API Key from wolfram alpha.
-- `root_password` - System password for your `mac` to get the system vitals.
-
-###### Args for [PersonalCloud](https://github.com/thevickypedia/personal_cloud) integration:
-- `personal_cloud_host` - Directory path which has to shared through the internet.
+- `ROBINHOOD_USER` - Robinhood account username.
+- `ROBINHOOD_PASS` - Robinhood account password.
+- `ROBINHOOD_QR` - Robinhood login [QR code](https://robinhood.com/account/settings)
+- `BIRTHDAY` - Birth date in the format DD-MM - Example: `24-April`
+- `ICLOUD_RECOVERY` - Recovery phone number to activate lost mode on a target device - Example: `+11234567890`
+- `PHONE_NUMBER` - To send SMS from Jarvis - Example: `+11234567890`
+- `ROOT_PASSWORD` - System password for your `mac` to get the system vitals.
+- `MEETING_APP` - Application where the meetings are listed. Defaults to `calendar` but value can be `calendar` or `outlook`
+- `WOLFRAM_API_KEY` - API Key from wolfram alpha.
 
 ###### Args to control TV - Applies only for [LGWebOS](https://en.wikipedia.org/wiki/WebOS)
-- `tv_client_key` - Client key to [control the TV](https://github.com/thevickypedia/Jarvis/blob/master/helper_functions/tv_controls.py) using `pywebostv` module.
-- `tv_mac` - Mac address of the TV which will be retrieved by the `arp` command but just in case.
+- `TV_CLIENT_KEY` - Client key to [control the TV](https://github.com/thevickypedia/Jarvis/blob/master/helper_functions/tv_controls.py) using `pywebostv` module.
+- `TV_MAC` - Mac address of the TV which will be retrieved by the `arp` command but just in case.
 
-###### Args for [ip_scanner](https://github.com/thevickypedia/Jarvis/blob/master/helper_functions/ip_scanner.py) - Applies only for [Netgear routers](https://github.com/MatMaul/pynetgear#supported-routers):
-- `router_pass` - Router's admin password to get the available devices using `pynetgear` module.
-     > Note that this may be done even without the module by simply scanning the whole network.
-  > Using the module makes it easier since the devices are already connected to the router.
+###### [IP Scanner](https://github.com/thevickypedia/Jarvis/blob/master/modules/netgear/ip_scanner.py)** - Applies only for [Netgear routers](https://github.com/MatMaul/pynetgear#supported-routers)
+- `ROUTER_PASS` - Router's admin password to get the available devices using `pynetgear` module.
+     > Note that this may be done even without the module by simply using the arp table.
+  > Using the module improves accuracy and support between different bandwidths since the devices are already connected to the router.
 
-###### Args for [offline-communicator](https://thevickypedia.com/jarvisoffline):
-> Built for a personalized usage.
-- `offline_receive_user` - Alternate gmail account username to send response from Jarvis as SMS. (`gmail_user` can be re-used)
-- `offline_receive_pass` - Alternate gmail account password to send response from Jarvis as SMS. (`gmail_pass` can be re-used)
-- `offline_phrase` - Secure phrase to be used for authentication purpose.
-- `ngrok_auth_key` - Auth token from [ngrok](https://dashboard.ngrok.com/) - Only used for `offline_communicator`
+###### [Car Controls](https://github.com/thevickypedia/Jarvis/blob/master/modules/car)** - Applies only for JLR vehicles using `InControl API`.
+- `CAR_EMAIL` - Email address to log in to InControl API.
+- `CAR_PASS` - Password to authenticate InControl API.
+- `CAR_PIN` - InControl PIN.
+
+###### [Telegram Bot](https://github.com/thevickypedia/Jarvis/blob/master/executors/telegram.py) integration**
+- `BOT_TOKEN` - Telegram BOT token.
+- `BOT_CHAT_IDS` - UserID/ChatID for a particular user.
+- `BOT_USERS` - Usernames that should have access to Jarvis.
 
 *Please note that these environment variables are required only if you need the mentioned features. If not `Jarvis` can work with less features.*
 
