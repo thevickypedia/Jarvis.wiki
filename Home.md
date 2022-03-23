@@ -15,7 +15,7 @@ Some key features require API keys, but they can be generated for free.
 #### Offline Communication with Jarvis:
 - Using Telegram:
   1. A `Telegram` bot has to be created using `BotFather`
-  2. Token has to be added to the end var `BOT_TOKEN`
+  2. Token has to be added to the env var `BOT_TOKEN`
   3. List of chat ids have to be added to the env var `BOT_CHAT_IDS`
   4. List of bot users have to be added to the env var `BOT_USERS`
 
