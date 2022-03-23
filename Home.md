@@ -17,7 +17,7 @@ Some key features require API keys, but they can be generated for free.
   1. A `Telegram` bot has to be created using `BotFather`
   2. Token has to be added to the env var `BOT_TOKEN`
   3. List of chat ids have to be added to the env var `BOT_CHAT_IDS`
-  4. List of bot users have to be added to the env var `BOT_USERS`
+  4. List of bot user names have to be added to the env var `BOT_USERS`
 
 - Using `FastAPI`
   1. Hosts the offline communicator on localhost.
