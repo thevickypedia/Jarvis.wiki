@@ -17,7 +17,7 @@ Some key features require API keys, but they can be generated for free.
   1. A `Telegram` bot has to be created using `BotFather`
   2. Token has to be added to the env var `BOT_TOKEN`
   3. List of chat ids have to be added to the env var `BOT_CHAT_IDS`
-  4. List of bot user names have to be added to the env var `BOT_USERS`
+  4. List of bot usernames have to be added to the env var `BOT_USERS`
 
 - Using `FastAPI`
   1. Hosts the offline communicator on localhost.
@@ -89,8 +89,8 @@ Some key features require API keys, but they can be generated for free.
 - `MAPS_API` - API Key for maps from [google](https://developers.google.com/maps/documentation/maps-static/get-api-key)
 - `GMAIL_USER` - Gmail account username to send and read emails.
 - `GMAIL_PASS` - Gmail account password to send and read emails.
-- `ALT_GMAIL_USER` - Alternate gmail account username to send an SMS. (`gmail_user` can be re-used)
-- `ALT_GMAIL_PASS` - Alternate gmail account password to send an SMS. (`gmail_pass` can be re-used)
+- `ALT_GMAIL_USER` - Alternate gmail account username to send an SMS. (`GMAIL_USER` can be re-used)
+- `ALT_GMAIL_PASS` - Alternate gmail account password to send an SMS. (`GMAIL_PASS` can be re-used)
 > To read emails, access to [less secure apps](https://myaccount.google.com/lesssecureapps) or [app specific access](https://support.google.com/accounts/answer/185833) is required.
 - `ROBINHOOD_USER` - Robinhood account username.
 - `ROBINHOOD_PASS` - Robinhood account password.
@@ -104,7 +104,6 @@ Some key features require API keys, but they can be generated for free.
 
 ###### Args to control TV - Applies only for [LGWebOS](https://en.wikipedia.org/wiki/WebOS)
 - `TV_CLIENT_KEY` - Client key to [control the TV](https://github.com/thevickypedia/Jarvis/blob/master/helper_functions/tv_controls.py) using `pywebostv` module.
-- `TV_MAC` - Mac address of the TV which will be retrieved by the `arp` command but just in case.
 
 ###### [IP Scanner](https://github.com/thevickypedia/Jarvis/blob/master/modules/netgear/ip_scanner.py)** - Applies only for [Netgear routers](https://github.com/MatMaul/pynetgear#supported-routers)
 - `ROUTER_PASS` - Router's admin password to get the available devices using `pynetgear` module.
@@ -120,6 +119,79 @@ Some key features require API keys, but they can be generated for free.
 - `BOT_TOKEN` - Telegram BOT token.
 - `BOT_CHAT_IDS` - UserID/ChatID for a particular user.
 - `BOT_USERS` - Usernames that should have access to Jarvis.
+
+
+### Smart Devices
+A source file `smart_devices.yaml` is used to store smart devices' IPs. `Jarvis` supports `MagicHome` lights and `LGWebOS` TVs.
+
+##### Setup Instructions
+
+- For the `Netgear` module to scan for smart devices, a `hostnames.yaml` file is required to be placed in `fileio` directory.
+
+- The source file should be as following:
+
+```yaml
+bedroom:
+  - 'HOSTNAME1'
+  - 'HOSTNAME2'
+hallway:
+  - 'HOSTNAME1'
+  - 'HOSTNAME2'
+  - 'HOSTNAME3'
+kitchen:
+  - 'HOSTNAME1'
+  - 'HOSTNAME2'
+  - 'HOSTNAME3'
+tv: 'LGWEBOSTV'
+```
+
+> Note: Jarvis currently supports only one hostname for TV but multiple for lights.
+
+By using `smart_devices.yaml`, the `Netgear` module can be avoided at the cost of manually updating the source file in case of IP changes.
+
+- If the source file is hand-created, it should be as following:
+
+```yaml
+bedroom_ip:
+- 'LOCAL_IP_ADDRESS'
+hallway_ip:
+- 'LOCAL_IP_ADDRESS'
+kitchen_ip:
+- 'LOCAL_IP_ADDRESS'
+tv_ip: 'LOCAL_IP_ADDRESS'
+tv_mac: 'TV_MAC_ADDRESS'
+```
+
+### Automation Setup [Optional]
+Executes [offline compatible](https://github.com/thevickypedia/Jarvis/blob/master/api/controller.py#L7) tasks at pre-defined times without any user interaction.
+Uses an `automation.yaml` file as source which should be stored within the directory `fileio`
+
+##### Setup Instructions
+
+The YAML file should be a dictionary within a dictionary that looks like the below.
+
+**OPTIONAL:** The key, `day` can be a `list` of days, or a `str` of a specific day or simply a `str` saying `weekday` or
+`weekend` when the particular automation should be executed.
+
+> Not having the key `day` will run the automation daily.
+
+```yaml
+6:00 AM:
+  day: weekday  # Runs only between Monday and Friday
+  task: set my bedroom lights to 50%
+6:30 AM:
+  day:  # Runs only on Monday, Wednesday and Friday
+  - Monday
+  - wednesday
+  - FRIDAY
+  task: set my bedroom lights to 100%
+8:00 AM:  # Runs only on Saturday and Sunday
+  day: weekend
+  task: set my bedroom lights to 100%
+9:00 PM:  # Runs daily
+  task: set my bedroom lights to 5%
+```
+
 
 *Please note that these environment variables are required only if you need the mentioned features. If not `Jarvis` can work with less features.*
 
