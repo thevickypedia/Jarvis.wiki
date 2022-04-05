@@ -1,6 +1,6 @@
-x# Everything Jarvis
+# Everything Jarvis
 
->📓 &nbsp; Wiki updated on April 3, 2022
+>📓 &nbsp; Wiki updated on April 4, 2022
 
 Jarvis uses specific [keywords](https://github.com/thevickypedia/Jarvis/blob/master/modules/conditions/keywords.py) to trigger the respective function which performs a specific task. It is not 100% fool proof but most of the common errors are caught and responses are configured accordingly.
 If there are any unexpected exceptions please [raise an issue](https://github.com/thevickypedia/Jarvis/issues/new).
@@ -27,7 +27,7 @@ Some key features require API keys, but they can be generated for free. None of 
   2. Requires a port number added to the env var `OFFLINE_PORT`. Defaults to `4483`
   3. Requires a password for authentication added to the env var `OFFLINE_PASS`. Defaults to `OfflineComm`
 
-* Lock, unlock, remote start/stop and set the AC temperature in any JLR (Jaguar Land Rover) vehicles.
+* Lock, unlock, honk & blink, remote start/stop and set the AC temperature in any JLR (Jaguar Land Rover) vehicles.
 * Control any LG Web OS Television.
 * Guard the surroundings using face detection and audio recognition. Sends an email and SMS alert in case of an intruder.
 * Send a text message to most US based mobile numbers.
