@@ -10,7 +10,7 @@ Currently, `Jarvis` can run only of macOS and Windows.
 <br>
 Tested on **MacOS High Sierra, Mojave, Catalina, Big Sur, and Monterey** and **Windows 10**
 
-### Features:
+### Usage:
 Jarvis works by automatically detecting the Operating System it is being run on. To set up requirements, run the [`install.sh`](https://github.com/thevickypedia/Jarvis/tree/master/lib/install.sh) script following the [instructions](https://github.com/thevickypedia/Jarvis#setup).
 <br>
 Some key features require API keys, but they can be generated for free. None of the features in Jarvis require subscriptions.
@@ -27,6 +27,7 @@ Some key features require API keys, but they can be generated for free. None of 
   2. Requires a port number added to the env var `OFFLINE_PORT`. Defaults to `4483`
   3. Requires a password for authentication added to the env var `OFFLINE_PASS`. Defaults to `OfflineComm`
 
+### Features:
 * Lock, unlock, honk & blink, remote start/stop and set the AC temperature in any JLR (Jaguar Land Rover) vehicles.
 * Control any LG Web OS Television.
 * Guard the surroundings using face detection and audio recognition. Sends an email and SMS alert in case of an intruder.
