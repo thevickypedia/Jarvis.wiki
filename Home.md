@@ -3,7 +3,7 @@
 >📓 &nbsp; Wiki updated on April 4, 2022
 
 Jarvis uses specific [keywords](https://github.com/thevickypedia/Jarvis/blob/master/modules/conditions/keywords.py) to trigger the respective function which performs a specific task. It is not 100% fool proof but most of the common errors are caught and responses are configured accordingly.
-If there are any unexpected exceptions please [raise an issue](https://github.com/thevickypedia/Jarvis/issues/new).
+If there are any unexpected exceptions please [raise an issue](https://github.com/thevickypedia/Jarvis/issues/new/choose).
 
 ### Restrictions:
 Currently, `Jarvis` can run only of macOS and Windows.
