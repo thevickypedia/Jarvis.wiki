@@ -1,6 +1,6 @@
 # Everything Jarvis
 
->📓 &nbsp; Wiki updated on April 4, 2022
+>📓 &nbsp; Wiki updated on May 26, 2022
 
 Jarvis uses specific [keywords](https://github.com/thevickypedia/Jarvis/blob/master/modules/conditions/keywords.py) to trigger the respective function which performs a specific task. It is not 100% fool proof but most of the common errors are caught and responses are configured accordingly.
 If there are any unexpected exceptions please [raise an issue](https://github.com/thevickypedia/Jarvis/issues/new/choose).
@@ -38,7 +38,7 @@ Some key features require API keys, but they can be generated for free. None of 
 * Wish you on events/festivals and birthday using an env var.
 * Increase or decrease master volume of your machine via voice commands.
 * Locate, ring and enable lost mode on any of the user's Apple devices.
-* Control smart lights in the same IP range.
+* Control smart lights (that uses MagicHome application) in the same IP range.
 * Read Outlook/Calendar and inform about meetings in the next 12 hours. _macOS only_
 * Tell public and private IP address of the running device.
 * Swap voices on demand.
@@ -105,7 +105,6 @@ Some key features require API keys, but they can be generated for free. None of 
 - `EVENT_APP` - To read events from `outlook` or `calendar`. Defaults to `calendar` <br>
 
 ###### Background scans [Defaults to 1 hour]
-- `SYNC_NETGEAR` - Interval in seconds to scan for smart devices using ``Netgear`` module.
 - `SYNC_MEETINGS` - Interval in seconds to generate ``meetings`` information using `ics` URL.
 - `SYNC_EVENTS` - Interval in seconds to generate ``events`` information using `calendar` or `outlook` application.
 
@@ -114,12 +113,8 @@ Some key features require API keys, but they can be generated for free. None of 
 - `VPN_PASSWORD` - Password to authenticate vpn-server. Defaults to profile password or `aws_vpn_2021`
 
 ###### Args to control TV - Applies only for [LGWebOS](https://en.wikipedia.org/wiki/WebOS)
-- `TV_CLIENT_KEY` - Client key to [control the TV](https://github.com/thevickypedia/Jarvis/blob/master/helper_functions/tv_controls.py) using `pywebostv` module.
-
-###### [IP Scanner](https://github.com/thevickypedia/Jarvis/blob/master/modules/netgear/ip_scanner.py) - Applies only for [Netgear routers](https://github.com/MatMaul/pynetgear#supported-routers)
-- `ROUTER_PASS` - Router's admin password to get the available devices using `pynetgear` module.
-     > Note that this may be done even without the module by simply using the arp table.
-  > Using the module improves accuracy and support between different bandwidths since the devices are already connected to the router.
+- `TV_CLIENT_KEY` - Client key to [control the TV](https://github.com/thevickypedia/Jarvis/tree/master/modules/tv) using `pywebostv` module.
+- `TV_MAC` - Mac address of the television.
 
 ###### [Car Controls](https://github.com/thevickypedia/Jarvis/blob/master/modules/car) - Applies only for JLR vehicles using `InControl API`.
 - `CAR_EMAIL` - Email address to log in to InControl API.
@@ -127,48 +122,29 @@ Some key features require API keys, but they can be generated for free. None of 
 - `CAR_PIN` - InControl PIN.
 
 ### Smart Devices
-A source file `smart_devices.yaml` is used to store smart devices' IPs. `Jarvis` supports `MagicHome` lights and `LGWebOS` TVs.
-
-##### Setup Instructions
-
-- For the `Netgear` module to scan for smart devices, a `hostnames.yaml` file is required to be placed in `fileio` directory.
-
-- The source file should be as following:
-
-```yaml
-bedroom:
-  - 'HOSTNAME1'
-  - 'HOSTNAME2'
-hallway:
-  - 'HOSTNAME1'
-  - 'HOSTNAME2'
-  - 'HOSTNAME3'
-kitchen:
-  - 'HOSTNAME1'
-  - 'HOSTNAME2'
-  - 'HOSTNAME3'
-tv: 'LGWEBOSTV'
-```
+A source file `smart_devices.yaml` is used to store smart devices' hostnames. `Jarvis` supports `MagicHome` lights and `LGWebOS` TVs.
 
 > Note: Jarvis currently supports only one hostname for TV but multiple for lights.
 
-By using `smart_devices.yaml`, the `Netgear` module can be avoided at the cost of manually updating the source file in case of IP changes.
-
-- If the source file is hand-created, it should be as following:
+- The name used in the keys will be the identifier of those light bulbs.
+- The source file (`smart_devices.yaml`) should be as following:
 
 ```yaml
-bedroom_ip:
-- 'LOCAL_IP_ADDRESS'
-hallway_ip:
-- 'LOCAL_IP_ADDRESS'
-kitchen_ip:
-- 'LOCAL_IP_ADDRESS'
-tv_ip: 'LOCAL_IP_ADDRESS'
-tv_mac: 'TV_MAC_ADDRESS'
+bedroom:
+  - 'HOSTNAMES'
+hallway:
+  - 'HOSTNAMES'
+hallway_basement:
+  - 'HOSTNAMES'
+kitchen:
+  - 'HOSTNAMES'
+living_room:
+  - 'HOSTNAMES'
+tv: 'LGWEBOSTV'
 ```
 
 ### Automation Setup [Optional]
-Executes [offline compatible](https://github.com/thevickypedia/Jarvis/blob/master/api/controller.py#L7) tasks at pre-defined times without any user interaction.
+Executes [offline compatible](https://github.com/thevickypedia/Jarvis/blob/master/modules/offline/compatibles.py) tasks at pre-defined times without any user interaction.
 Uses an `automation.yaml` file as source which should be stored within the directory `fileio`
 
 ##### Setup Instructions
@@ -197,8 +173,7 @@ The YAML file should be a dictionary within a dictionary that looks like the bel
   task: set my bedroom lights to 5%
 ```
 
-
-*Please note that these environment variables are required only if you need the mentioned features. If not `Jarvis` can work with less features.*
+*Please note that these environment variables are required only to use the mentioned features. If not `Jarvis` can still work with minimal features.*
 
 #### Investment Details:
 - Login to your Robinhood Web App
