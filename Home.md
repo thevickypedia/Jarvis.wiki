@@ -1,6 +1,6 @@
 # Everything Jarvis
 
->📓 &nbsp; Wiki updated on May 26, 2022
+>📓 &nbsp; Wiki updated on July 30, 2022
 
 Jarvis uses specific [keywords](https://github.com/thevickypedia/Jarvis/blob/master/modules/conditions/keywords.py) to trigger the respective function which performs a specific task. It is not 100% fool proof but most of the common errors are caught and responses are configured accordingly.
 If there are any unexpected exceptions please [raise an issue](https://github.com/thevickypedia/Jarvis/issues/new/choose).
@@ -33,6 +33,8 @@ Some key features require API keys, but they can be generated for free. None of 
 * Guard the surroundings using face detection and audio recognition. Sends an email and SMS alert in case of an intruder.
 * Send a text message to most US based mobile numbers.
 * Facial recognition and detection. Click [here](https://github.com/thevickypedia/Jarvis/wiki#facial-recognition) to read the setup instructions.
+* Run cron scheduled jobs using regular cron expressions without the need of a crontab.
+* Run certain tasks in the background every few seconds/minutes/hours/days.
 * Set up a reminder at a said time and send a message to your phone at the given time.
 * Set an alarm with the desired time.
 * Wish you on events/festivals and birthday using an env var.
@@ -75,7 +77,10 @@ Some key features require API keys, but they can be generated for free. None of 
 ###### Default Args
 - **TITLE** - Title which Jarvis should address the user by. Defaults to `sir`
 - **NAME** - Name which Jarvis should address the user by. Defaults to the creator: `Vignesh`
-- **LEGACY_KEYWORDS** - List of wake words for macOS `High Sierra` or older. Defaults to `['jarvis']`
+- **WAKE_WORDS** - List of wake words to initiate Jarvis' listener. Defaults to `['jarvis']`
+
+:warning: Windows10 and MacOS (version 10.14 and newer) have limitations on the wake words as they rely on ML libraries 
+for wake word detection.
 
 ###### [Offline communicator](https://github.com/thevickypedia/Jarvis/blob/master/executors/offline.py):
 - **OFFLINE_PORT** - Port number to initiate offline communicator. Defaults to `4483`
