@@ -23,20 +23,6 @@ Tested on **MacOS High Sierra, Mojave, Catalina, Big Sur, Monterey, Ventura*** a
 - To make sure Jarvis is always connected to the internet, it runs a [connection checker](https://github.com/thevickypedia/Jarvis/blob/master/executors/connection.py) in a background process.
 - The connection checker uses [OS agnostic modules](https://github.com/thevickypedia/Jarvis/tree/master/modules/wifi) to enable Wi-Fi and connect to a given SSID (stored as env vars).
 
-#### Customizations
-- Peripheral customization:
-    - Custom wake words along with custom sensitivity values. (env: `WAKE_WORDS`)
-    - Custom speech recognition values. (env: `RECOGNIZER_SETTINGS`)
-    - Custom voice for the speaker provided by the Operating System (env: `VOICE_NAME` and `VOICE_RATE`) 
-    - Dedicated camera for Jarvis to monitor. (env: `CAMERA_INDEX`)
-    - Dedicated microphone index to use.
-- Controlled usage:
-    - Jarvis can be run on `LIMITED` mode disabling all background processes.
-    - The number of workers used for the API
-- Background processes:
-    - Schedule internal tasks to be performed by Jarvis. (env: `TASKS`)
-    - Supports crontab by replicating the actual cron expressions. (env: `CRONTAB`)
-
 #### Offline Communication with Jarvis:
 - Using [`Telegram`](https://telegram.org/):
   1. A `Telegram` bot has to be created using `BotFather`
@@ -51,6 +37,7 @@ Tested on **MacOS High Sierra, Mojave, Catalina, Big Sur, Monterey, Ventura*** a
 
 ### Features:
 * Lock, unlock, honk & blink, remote start/stop and set the AC temperature in any JLR (Jaguar Land Rover) vehicles.
+* Open and close garage door using MyQ garage controller.
 * Control any LG Web OS Television.
 * Guard the surroundings using face detection and audio recognition. Sends an email and SMS alert in case of an intruder.
 * Send a text message to most US based mobile numbers.
