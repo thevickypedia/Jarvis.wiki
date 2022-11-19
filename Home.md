@@ -8,15 +8,37 @@ If there are any unexpected exceptions please [raise an issue](https://github.co
 ### Restrictions:
 Currently, `Jarvis` can run only of macOS and Windows.
 <br>
-Tested on **MacOS High Sierra, Mojave, Catalina, Big Sur, and Monterey** and **Windows 10**
+Tested on **MacOS High Sierra, Mojave, Catalina, Big Sur, Monterey, Ventura*** and **Windows 10**
+
+> Known Issue with [pyttsx3 module](https://pypi.org/project/pyttsx3/) on [macOS Ventura 13.0](https://www.apple.com/macos/ventura/): This version of macOS does not hold the attribute VoiceAge. [Workaround has been raised as a PR](https://github.com/nateshmbhat/pyttsx3/pull/247)
 
 ### Usage:
-Jarvis works by automatically detecting the Operating System it is being run on. To set up requirements, run the [`install.sh`](https://github.com/thevickypedia/Jarvis/tree/master/lib/install.sh) script following the [instructions](https://github.com/thevickypedia/Jarvis#setup).
-<br>
-Some key features require API keys, but they can be generated for free. None of the features in Jarvis require subscriptions.
+- Jarvis works by automatically detecting the Operating System it is being run on.
+- To set up requirements, run the [`install.sh`](https://github.com/thevickypedia/Jarvis/tree/master/lib/install.sh) script following the [instructions in README.md](https://github.com/thevickypedia/Jarvis#setup).
+- Some key features require API keys, but they can be generated for free.
+> None of the features in Jarvis require subscriptions.
+
+#### Stability
+- There are broad exception clauses implemented to prevent Jarvis from breaking.
+- To make sure Jarvis is always connected to the internet, it runs a [connection checker](https://github.com/thevickypedia/Jarvis/blob/master/executors/connection.py) in a background process.
+- The connection checker uses [OS agnostic modules](https://github.com/thevickypedia/Jarvis/tree/master/modules/wifi) to enable Wi-Fi and connect to a given SSID (stored as env vars).
+
+#### Customizations
+- Peripheral customization:
+    - Custom wake words along with custom sensitivity values. (env: `WAKE_WORDS`)
+    - Custom speech recognition values. (env: `RECOGNIZER_SETTINGS`)
+    - Custom voice for the speaker provided by the Operating System (env: `VOICE_NAME` and `VOICE_RATE`) 
+    - Dedicated camera for Jarvis to monitor. (env: `CAMERA_INDEX`)
+    - Dedicated microphone index to use.
+- Controlled usage:
+    - Jarvis can be run on `LIMITED` mode disabling all background processes.
+    - The number of workers used for the API
+- Background processes:
+    - Schedule internal tasks to be performed by Jarvis. (env: `TASKS`)
+    - Supports crontab by replicating the actual cron expressions. (env: `CRONTAB`)
 
 #### Offline Communication with Jarvis:
-- Using `Telegram`:
+- Using [`Telegram`](https://telegram.org/):
   1. A `Telegram` bot has to be created using `BotFather`
   2. Token has to be added to the env var `BOT_TOKEN`
   3. List of chat ids have to be added to the env var `BOT_CHAT_IDS`
