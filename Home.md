@@ -1,13 +1,13 @@
 # Everything Jarvis
 
->📓 &nbsp; Wiki updated on July 30, 2022
+>📓 &nbsp; Wiki updated on November 19, 2022
 
 Jarvis uses specific [keywords](https://github.com/thevickypedia/Jarvis/blob/master/modules/conditions/keywords.py) to trigger the respective function which performs a specific task. It is not 100% fool proof but most of the common errors are caught and responses are configured accordingly.
 If there are any unexpected exceptions please [raise an issue](https://github.com/thevickypedia/Jarvis/issues/new/choose).
 
 ### Restrictions:
 Currently, `Jarvis` can run only of macOS and Windows.
-<br>
+
 Tested on **MacOS High Sierra, Mojave, Catalina, Big Sur, Monterey, Ventura*** and **Windows 10**
 
 > Known Issue with [pyttsx3 module](https://pypi.org/project/pyttsx3/) on [macOS Ventura 13.0](https://www.apple.com/macos/ventura/): This version of macOS does not hold the attribute VoiceAge. [Workaround has been raised as a PR](https://github.com/nateshmbhat/pyttsx3/pull/247)
@@ -42,6 +42,9 @@ Tested on **MacOS High Sierra, Mojave, Catalina, Big Sur, Monterey, Ventura*** a
 * Guard the surroundings using face detection and audio recognition. Sends an email and SMS alert in case of an intruder.
 * Send a text message to most US based mobile numbers.
 * Facial recognition and detection. Click [here](https://github.com/thevickypedia/Jarvis/wiki#facial-recognition) to read the setup instructions.
+* Automatically turn on Wi-Fi and connect to a set SSID. Also happens automatically anytime within 10 seconds of internet disconnect.
+* Scale up/down a vpn server on demand using [vpn-server module](https://pypi.org/project/vpn-server/)
+* Monitor stocks using the stock monitor [endpoint](http://127.0.0.1:4843/docs#/default/stock_monitor_api_stock_monitor__post).
 * Run cron scheduled jobs using regular cron expressions without the need of a crontab.
 * Run certain tasks in the background every few seconds/minutes/hours/days.
 * Set up a reminder at a said time and send a message to your phone at the given time.
