@@ -1,14 +1,14 @@
 # Everything Jarvis
 
->📓 &nbsp; Wiki updated on November 19, 2022
+>📓 &nbsp; Wiki updated on January 17, 2023
 
-Jarvis uses specific [keywords](https://github.com/thevickypedia/Jarvis/blob/master/modules/conditions/keywords.py) to trigger the respective function which performs a specific task. It is not 100% fool proof but most of the common errors are caught and responses are configured accordingly.
+Jarvis uses specific [keywords](https://github.com/thevickypedia/Jarvis/blob/master/modules/conditions/keywords_base.py) to trigger the respective function which performs a specific task. It is not 100% fool proof but most of the common errors are caught and responses are configured accordingly.
 If there are any unexpected exceptions please [raise an issue](https://github.com/thevickypedia/Jarvis/issues/new/choose).
 
 ### Restrictions:
-Currently, `Jarvis` can run only of macOS and Windows.
+Currently, `Jarvis` can run only on Linux, macOS and Windows.
 
-Tested on **MacOS High Sierra, Mojave, Catalina, Big Sur, Monterey, Ventura*** and **Windows 10**
+Tested on **MacOS High Sierra, Mojave, Catalina, Big Sur, Monterey, Ventura*** and **Windows 10** and **Ubuntu 22.0 LTS**
 
 > Known Issue with [pyttsx3 module](https://pypi.org/project/pyttsx3/) on [macOS Ventura 13.0](https://www.apple.com/macos/ventura/): This version of macOS does not hold the attribute VoiceAge. [Workaround has been raised as a PR](https://github.com/nateshmbhat/pyttsx3/pull/247)
 
@@ -38,9 +38,10 @@ Tested on **MacOS High Sierra, Mojave, Catalina, Big Sur, Monterey, Ventura*** a
 ### Features:
 * Lock, unlock, honk & blink, remote start/stop and set the AC temperature in any JLR (Jaguar Land Rover) vehicles.
 * Open and close garage door using MyQ garage controller.
-* Control any LG Web OS Television.
+* Control any **LG Web OS** or **Roku** Televisions.
 * Guard the surroundings using face detection and audio recognition. Sends an email and SMS alert in case of an intruder.
 * Send a text message to most US based mobile numbers.
+* Send an email to any email address using the contact name and email address mapping stored in `contacts.yaml` file.
 * Facial recognition and detection. Click [here](https://github.com/thevickypedia/Jarvis/wiki#facial-recognition) to read the setup instructions.
 * Automatically turn on Wi-Fi and connect to a set SSID. Also happens automatically anytime within 10 seconds of internet disconnect.
 * Scale up/down a vpn server on demand using [vpn-server module](https://pypi.org/project/vpn-server/)
@@ -56,13 +57,12 @@ Tested on **MacOS High Sierra, Mojave, Catalina, Big Sur, Monterey, Ventura*** a
 * Read Outlook/Calendar and inform about meetings in the next 12 hours. _macOS only_
 * Tell public and private IP address of the running device.
 * Swap voices on demand.
-* Adjust Screen Brightness. _macOS only_
+* Adjust Screen Brightness.
 * Tell system vitals including boot time, fan speed*, CPU and GPU temperature*. _macOS only_
 * Restart the running device and suggest a restart in case of high boot time.
 * Scan local ip range to get smart devices connected which acts as IP feeder for smart lights and TV.
 * Tell random facts.
 * Heads or Tails.
-* Can scan and connect/disconnect to nearby bluetooth devices.
 * Take notes and saves it to a notes.txt file.
 * Tell a joke.
 * Tell the number of repositories on your GitHub and clone a particular one.
@@ -75,14 +75,13 @@ Tested on **MacOS High Sierra, Mojave, Catalina, Big Sur, Monterey, Ventura*** a
 * Get the news update from fox-news.
 * Get your investment details using Robinhood API.
 * Get facts from Wikipedia using wiki api.
-* Open up the webpage you want in your default browser.
 * Open any application installed in running machine.
 * Get the current date and time.
 * Open a Google search for any query.
 * Shutdown/restart the running device.
 * Respond to most basic conversations.
 
-- If anything apart from the below is requested, Jarvis uses google's `Places API` to match the requested phrase and suggest options. If the requested phrase doesn't resolve on `Places API`, it then uses google search engine parser to get results for the phrase. If anything beyond that, Jarvis will launch a google search on your default browser.
+- If anything apart from the above is requested, Jarvis uses google's `Places API` to match the requested phrase and suggest options. If the requested phrase doesn't resolve on `Places API`, it then uses google search engine parser to get results for the phrase. If anything beyond that, Jarvis will launch a google search on your default browser.
 
 #### Investment Details:
 - Login to your Robinhood Web App
@@ -109,5 +108,3 @@ Tested on **MacOS High Sierra, Mojave, Catalina, Big Sur, Monterey, Ventura*** a
         - Increased learning_rate: Exact to No match
         - Decreased learning_rate: Incorrect to close match
         - 0.5 - 0.7 should suffice in most cases though
-
-*The API keys can be generated for free once you sign up except for Robinhood, which you know how it works. If not probably you shouldn't be using it.*
