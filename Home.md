@@ -2,6 +2,8 @@
 
 >📓 &nbsp; Wiki updated on January 17, 2023
 
+> Demo videos were recorded back in 2020, which are way outdated but will give a basic idea.
+
 Jarvis uses specific [keywords](https://github.com/thevickypedia/Jarvis/blob/master/modules/conditions/keywords_base.py) to trigger the respective function which performs a specific task. It is not 100% fool proof but most of the common errors are caught and responses are configured accordingly.
 If there are any unexpected exceptions please [raise an issue](https://github.com/thevickypedia/Jarvis/issues/new/choose).
 
