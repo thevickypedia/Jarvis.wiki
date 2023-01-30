@@ -18,7 +18,7 @@ This helps with speed, accuracy and setting up custom keyword mapping using a `k
 
 ### Most common issues with installation
 - Failed to install `pyaudio`
-    - For macOS, make sure `portaudio` is installed before hand using `homebrew`
+    - For macOS, make sure `portaudio` is installed before hand, using `homebrew`
     - For Windows, dedicated wheel files have been uploaded to a central repository which will be downloaded and installed. If it doesn't work, please use `pip install pipwin && pipwin install pyaudio`.
     - If it doesn't work please raise an issue.
 - Failed to install `opencv`
