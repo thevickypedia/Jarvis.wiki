@@ -1,10 +1,10 @@
 # Everything Jarvis
 
->📓 &nbsp; Wiki updated on January 17, 2023
+>📓 &nbsp; Wiki updated on January 30, 2023
 
 > Demo videos were recorded back in 2020, which are way outdated but will give a basic idea.
 
-Jarvis uses specific [keywords](https://github.com/thevickypedia/Jarvis/blob/master/modules/conditions/keywords_base.py) to trigger the respective function which performs a specific task. It is not 100% fool proof but most of the common errors are caught and responses are configured accordingly.
+Jarvis uses specific [keywords](https://github.com/thevickypedia/Jarvis/blob/master/jarvis/modules/conditions/keywords_base.py) to trigger the respective function which performs a specific task. It is not 100% fool proof but most of the common errors are caught and responses are configured accordingly.
 If there are any unexpected exceptions please [raise an issue](https://github.com/thevickypedia/Jarvis/issues/new/choose).
 
 ### Restrictions:
@@ -16,14 +16,13 @@ Tested on **MacOS High Sierra, Mojave, Catalina, Big Sur, Monterey, Ventura*** a
 
 ### Usage:
 - Jarvis works by automatically detecting the Operating System it is being run on.
-- To set up requirements, run the [`install.sh`](https://github.com/thevickypedia/Jarvis/tree/master/lib/install.sh) script following the [instructions in README.md](https://github.com/thevickypedia/Jarvis#setup).
 - Some key features require API keys, but they can be generated for free.
 > None of the features in Jarvis require subscriptions.
 
 #### Stability
 - There are broad exception clauses implemented to prevent Jarvis from breaking.
-- To make sure Jarvis is always connected to the internet, it runs a [connection checker](https://github.com/thevickypedia/Jarvis/blob/master/executors/connection.py) in a background process.
-- The connection checker uses [OS agnostic modules](https://github.com/thevickypedia/Jarvis/tree/master/modules/wifi) to enable Wi-Fi and connect to a given SSID (stored as env vars).
+- To make sure Jarvis is always connected to the internet, it runs a [connection checker](https://github.com/thevickypedia/Jarvis/blob/master/jarvis/executors/connection.py) in a background process.
+- The connection checker uses a built-in [OS agnostic module](https://github.com/thevickypedia/Jarvis/blob/master/jarvis/modules/wifi/connector.py) to enable Wi-Fi and connect to a given SSID (stored as env vars).
 
 #### Offline Communication with Jarvis:
 - Using [`Telegram`](https://telegram.org/):
@@ -101,7 +100,7 @@ Tested on **MacOS High Sierra, Mojave, Catalina, Big Sur, Monterey, Ventura*** a
 - Try to keep the images as light as possible (which means both the display and file size of each image)
     - Reduced image size will not affect the accuracy as the facial recognition script converts each image into a pixel matrix
     - Reduced image size and display area can actually help in faster scanning and recognition
-- Make good of the tolerance level in the face recognition [script](https://github.com/thevickypedia/Jarvis/blob/master/helper_functions/facial_recognition.py#L11)
+- Make good of the tolerance level in the face recognition [script](https://github.com/thevickypedia/Jarvis/blob/master/jarvis/modules/facenet/face.py#L59)
     - The learning_rate can be switched to match your needs
     - Learning rate generally depends on the clarity of the images stored and the lighting at which it was taken
     - Try to avoid images with _very low_ resolution to maintain an adequate learning rate
