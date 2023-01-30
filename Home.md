@@ -8,6 +8,8 @@ Jarvis uses specific [keywords](https://github.com/thevickypedia/Jarvis/blob/mas
 If there are any unexpected exceptions please [raise an issue](https://github.com/thevickypedia/Jarvis/issues/new/choose).
 
 ### Restrictions:
+Jarvis is a heavy and processor intense package. To make sure the host machine doesn't suffer Jarvis' wrath, it runs on `LIMITED` mode if the machine is low on CPU cores. This will disable all background processes. Although it may limit Jarvis' ability to communicate offline, it will still be fully functional on voice commands.
+
 Currently, `Jarvis` can run only on Linux, macOS and Windows.
 
 Tested on **MacOS High Sierra, Mojave, Catalina, Big Sur, Monterey, Ventura*** and **Windows 10** and **Ubuntu 22.0 LTS**
