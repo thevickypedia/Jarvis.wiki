@@ -4,7 +4,7 @@
 
 > Demo videos were recorded back in 2020, which are way outdated but will give a basic idea.
 
-Jarvis uses specific [keywords](https://github.com/thevickypedia/Jarvis/blob/master/jarvis/modules/conditions/keywords_base.py) to trigger the respective function which performs a specific task. It is not 100% fool proof but most of the common errors are caught and responses are configured accordingly.
+Jarvis uses specific [keywords](https://github.com/thevickypedia/Jarvis/blob/master/jarvis/modules/conditions/keywords_base.py) to trigger the respective function which performs a specific task. It is not 100% foolproof but most of the common errors are caught and responses are configured accordingly.
 If there are any unexpected exceptions please [raise an issue](https://github.com/thevickypedia/Jarvis/issues/new/choose).
 
 ### Restrictions:
@@ -12,19 +12,19 @@ Jarvis is a heavy and processor intense package. To make sure the host machine d
 
 Currently, `Jarvis` can run only on Linux, macOS and Windows.
 
-Tested on **MacOS High Sierra, Mojave, Catalina, Big Sur, Monterey, Ventura*** and **Windows 10** and **Ubuntu 22.0 LTS**
+Tested on **macOS High Sierra, Mojave, Catalina, Big Sur, Monterey, Ventura*** and **Windows 10** and **Ubuntu 22.0 LTS**
 
 > Known Issue with [pyttsx3 module](https://pypi.org/project/pyttsx3/) on [macOS Ventura 13.0](https://www.apple.com/macos/ventura/): This version of macOS does not hold the attribute VoiceAge. [Workaround has been raised as a PR](https://github.com/nateshmbhat/pyttsx3/pull/247)
 
 ### Usage:
 - Jarvis works by automatically detecting the Operating System it is being run on.
 - Some key features require API keys, but they can be generated for free.
-> None of the features in Jarvis require subscriptions.
+> None of the features in Jarvis require subscriptions *
 
 #### Stability
-- There are broad exception clauses implemented to prevent Jarvis from breaking.
-- To make sure Jarvis is always connected to the internet, it runs a [connection checker](https://github.com/thevickypedia/Jarvis/blob/master/jarvis/executors/connection.py) in a background process.
-- The connection checker uses a built-in [OS agnostic module](https://github.com/thevickypedia/Jarvis/blob/master/jarvis/modules/wifi/connector.py) to enable Wi-Fi and connect to a given SSID (stored as env vars).
+- There are broad exception clauses implemented to prevent Jarvis from crashing.
+- To make sure Jarvis is always connected to the internet, it runs a [connection checker](https://github.com/thevickypedia/Jarvis/blob/master/jarvis/executors/connection.py) in the background.
+- The connection checker uses a built-in [OS-agnostic module](https://github.com/thevickypedia/Jarvis/blob/master/jarvis/modules/wifi/connector.py) to enable Wi-Fi and connect to a given SSID (stored as env vars).
 
 #### Offline Communication with Jarvis:
 - Using [`Telegram`](https://telegram.org/):
@@ -44,22 +44,26 @@ Tested on **MacOS High Sierra, Mojave, Catalina, Big Sur, Monterey, Ventura*** a
 * Control any **LG Web OS** or **Roku** Televisions.
 * Guard the surroundings using face detection and audio recognition. Sends an email and SMS alert in case of an intruder.
 * Send a text message to most US based mobile numbers.
-* Send an email to any email address using the contact name and email address mapping stored in `contacts.yaml` file.
+* Email any recipient using the contact name and email address mapping stored in `contacts.yaml` file.
 * Facial recognition and detection. Click [here](https://github.com/thevickypedia/Jarvis/wiki#facial-recognition) to read the setup instructions.
 * Automatically turn on Wi-Fi and connect to a set SSID. Also happens automatically anytime within 10 seconds of internet disconnect.
-* Scale up/down a vpn server on demand using [vpn-server module](https://pypi.org/project/vpn-server/)
+* Scale up/down a vpn server (in any region) on demand using [vpn-server module](https://pypi.org/project/vpn-server/)
 * Monitor stocks using the stock monitor [endpoint](http://127.0.0.1:4843/docs#/default/stock_monitor_api_stock_monitor__post).
 * Run cron scheduled jobs using regular cron expressions without the need of a crontab.
 * Run certain tasks in the background every few seconds/minutes/hours/days.
-* Set up a reminder at a said time and send a message to your phone at the given time.
-* Set an alarm with the desired time.
+* Set up a reminder at a said time and send a message to your phone and/or email at the given time.
+  * Reminders can also be setup to a different person if their contact details are present in the `contacts.yaml` file.
+* Set an alarm/timer at any desired time.
 * Wish you on events/festivals and birthday using an env var.
 * Increase or decrease master volume of your machine via voice commands.
 * Locate, ring and enable lost mode on any of the user's Apple devices.
 * Control smart lights (that uses MagicHome application) in the same IP range.
+* Get meetings information using ICS parser from a shared calendar with an ics url.
 * Read Outlook/Calendar and inform about meetings in the next 12 hours. _macOS only_
 * Tell public and private IP address of the running device.
 * Swap voices on demand.
+* Mute on demand.
+* Display realtime microphone usage on a graph.
 * Adjust Screen Brightness.
 * Tell system vitals including boot time, fan speed*, CPU and GPU temperature*. _macOS only_
 * Restart the running device and suggest a restart in case of high boot time.
@@ -84,7 +88,7 @@ Tested on **MacOS High Sierra, Mojave, Catalina, Big Sur, Monterey, Ventura*** a
 * Shutdown/restart the running device.
 * Respond to most basic conversations.
 
-- If anything apart from the above is requested, Jarvis uses google's `Places API` to match the requested phrase and suggest options. If the requested phrase doesn't resolve on `Places API`, it then uses google search engine parser to get results for the phrase. If anything beyond that, Jarvis will launch a google search on your default browser.
+- If anything apart from the above is requested, Jarvis uses google's `Places API` to match the requested phrase and suggest options. If the requested phrase doesn't resolve on `Places API`, it then uses google search engine parser to get results for the phrase. If anything beyond that, Jarvis will launch a Google search on your default browser.
 
 #### Investment Details:
 - Login to your Robinhood Web App
@@ -94,10 +98,10 @@ Tested on **MacOS High Sierra, Mojave, Catalina, Big Sur, Monterey, Ventura*** a
     - Click “Can’t Scan It?”, and copy the 16-character QR code
 
 #### Facial Recognition:
-- For this feature to work, a little bit of setup is required
-    - Create a parent directory named `train` and create more sub directories with the name of a people within the parent directory `train`
-    - Now drop the images directly within the sub directories named after each person
-    - Please note that even if the sub directories are not added, the face_recognition script is written in a way that it can learn from unrecognized/new faces by storing them with named sub directories within `train`
+- For this feature to work, a bit of setup is required
+    - Create a parent directory named `train` and create more subdirectories with the name of a people within the parent directory `train`
+    - Now drop the images directly within the subdirectories named after each person
+    - Please note that even if the subdirectories are not added, the face_recognition script is written in a way that it can learn from unrecognized/new faces by storing them with named subdirectories within `train`
     - The camera id has been made dynamic so that it can choose the camera automatically
 - Try to keep the images as light as possible (which means both the display and file size of each image)
     - Reduced image size will not affect the accuracy as the facial recognition script converts each image into a pixel matrix
@@ -107,7 +111,7 @@ Tested on **MacOS High Sierra, Mojave, Catalina, Big Sur, Monterey, Ventura*** a
     - Learning rate generally depends on the clarity of the images stored and the lighting at which it was taken
     - Try to avoid images with _very low_ resolution to maintain an adequate learning rate
     - Lower the learning rate, higher the tolerance level (which means the lower you go on learning rate, the stricter or perhaps more accurate matching it does)
-    - Leeman's terms: 
+    - Layman's terms:
         - Increased learning_rate: Exact to No match
         - Decreased learning_rate: Incorrect to close match
         - 0.5 - 0.7 should suffice in most cases though
