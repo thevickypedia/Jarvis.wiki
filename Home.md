@@ -1,6 +1,6 @@
 # Everything Jarvis
 
->📓 &nbsp; Wiki updated on January 30, 2023
+>📓 &nbsp; Wiki updated on March 26, 2023
 
 > Demo videos were recorded back in 2020, which are way outdated but will give a basic idea.
 
