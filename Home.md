@@ -1,6 +1,6 @@
 # Everything Jarvis
 
->📓 &nbsp; Wiki updated on March 26, 2023
+>📓 &nbsp; Wiki updated on April 20, 2023
 
 > Demo videos were recorded back in 2020, which are way outdated but will give a basic idea.
 
@@ -37,6 +37,41 @@ Tested on **macOS High Sierra, Mojave, Catalina, Big Sur, Monterey, Ventura*** a
   1. Hosts the offline communicator on `localhost`.
   2. Requires a port number added to the env var `OFFLINE_PORT`. Defaults to `4483`
   3. Requires a password for authentication added to the env var `OFFLINE_PASS`. Defaults to `OfflineComm`
+
+#### [OS Agnostic Voice Model](https://github.com/thevickypedia/Jarvis/blob/master/jarvis/modules/audio/speech_synthesis.py)
+
+If the `LIMITED` mode is disabled, Jarvis will automatically try to launch `speech-synthesis` in a docker container.
+> If this launch fails or the `SPEECH_SYNTHESIS_TIMEOUT` is set to `0`, this part will be skipped
+
+<details>
+<summary><strong><i>To enable independent speech-synthesis</i></strong></summary>
+
+```shell
+docker run \
+    -it \
+    -p 5002:5002 \
+    -e "HOME=${HOME}" \
+    -v "$HOME:${HOME}" \
+    -v /usr/share/ca-certificates:/usr/share/ca-certificates \
+    -v /etc/ssl/certs:/etc/ssl/certs \
+    -w "${PWD}" \
+    --user "$(id -u):$(id -g)" \
+    thevickypedia/speech-synthesis
+```
+
+_**To test speech synthesis running locally**_
+
+```shell
+curl -X POST \
+ -H "Content-Type: text/plain" \
+ -d 'Welcome to the world of speech synthesis' \
+ 'http://localhost:5002/api/tts?voice=en-us_northern_english_male-glow_tts&vocoder=medium' \
+ --output temp.wav && open temp.wav
+```
+
+:bulb: &nbsp; Speech Synthesis can run on a docker container for better voices but, response might be negligibly slower. If you don't have docker installed or simply don't want to use it, set the `SPEECH_SYNTHESIS_TIMEOUT` env var to 0. This is also done automatically if failed to launch a docker container upon startup.
+
+</details>
 
 ### Features:
 * Lock, unlock, honk & blink, remote start/stop and set the AC temperature in any JLR (Jaguar Land Rover) vehicles.
