@@ -26,6 +26,12 @@ Tested on **macOS High Sierra, Mojave, Catalina, Big Sur, Monterey, Ventura*** a
 - To make sure Jarvis is always connected to the internet, it runs a [connection checker](https://github.com/thevickypedia/Jarvis/blob/master/jarvis/executors/connection.py) in the background.
 - The connection checker uses a built-in [OS-agnostic module](https://github.com/thevickypedia/Jarvis/blob/master/jarvis/modules/wifi/connector.py) to enable Wi-Fi and connect to a given SSID (stored as env vars).
 
+#### Versioning
+Jarvis' versioning follows the same pattern as python's. `major`, `minor` and `micro`
+- Major version change (eg: 1.* to 2.*) means there are major changes (requires an immediate update)
+- Minor version change (eg: 1.2 to 1.3) means the changes have considerable enhancements/feature updates.
+- Micro version change (eg: 1.2 to 1.2.4) means the changes have very little enhancements/feature updates.
+
 #### Offline Communication with Jarvis:
 - Using [`Telegram`](https://telegram.org/):
   1. A `Telegram` bot has to be created using `BotFather`
