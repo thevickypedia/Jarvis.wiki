@@ -12,9 +12,7 @@ Jarvis is a heavy and processor intense package. To make sure the host machine d
 
 Currently, `Jarvis` can run only on Linux, macOS and Windows.
 
-Tested on **macOS High Sierra, Mojave, Catalina, Big Sur, Monterey, Ventura*** and **Windows 10** and **Ubuntu 22.0 LTS**
-
-> Known Issue with [pyttsx3 module](https://pypi.org/project/pyttsx3/) on [macOS Ventura 13.0](https://www.apple.com/macos/ventura/): This version of macOS does not hold the attribute VoiceAge. [Workaround has been raised as a PR](https://github.com/nateshmbhat/pyttsx3/pull/247)
+Tested on **macOS High Sierra, Mojave, Catalina, Big Sur, Monterey, Ventura** and **Windows 10** and **Ubuntu 22.0 LTS**
 
 ### Usage:
 - Jarvis works by automatically detecting the Operating System it is being run on.
@@ -43,6 +41,9 @@ Jarvis' versioning follows the same pattern as python's. `major`, `minor` and `m
   1. Hosts the offline communicator on `localhost`.
   2. Requires a port number added to the env var `OFFLINE_PORT`. Defaults to `4483`
   3. Requires a password for authentication added to the env var `OFFLINE_PASS`. Defaults to `OfflineComm`
+
+###### Conditional Endpoints on FastAPI:
+Work In Progress....
 
 #### [OS Agnostic Voice Model](https://github.com/thevickypedia/Jarvis/blob/master/jarvis/modules/audio/speech_synthesis.py)
 
