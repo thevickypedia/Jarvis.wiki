@@ -42,7 +42,7 @@ Jarvis' versioning follows the same pattern as python's. `major`, `minor` and `m
   2. Requires a port number added to the env var `OFFLINE_PORT`. Defaults to `4483`
   3. Requires a password for authentication added to the env var `OFFLINE_PASS`. Defaults to `OfflineComm`
 
-###### Conditional Endpoints on FastAPI:
+###### Conditional API Endpoints:
 Work In Progress....
 
 #### [OS Agnostic Voice Model](https://github.com/thevickypedia/Jarvis/blob/master/jarvis/modules/audio/speech_synthesis.py)
