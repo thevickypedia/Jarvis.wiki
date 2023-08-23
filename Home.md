@@ -8,7 +8,7 @@ Jarvis uses specific [keywords](https://github.com/thevickypedia/Jarvis/blob/mas
 If there are any unexpected exceptions please [raise an issue](https://github.com/thevickypedia/Jarvis/issues/new/choose).
 
 ### Restrictions:
-Jarvis is a heavy and processor intense package. To make sure the host machine doesn't suffer Jarvis' wrath, it runs on `LIMITED` mode if the machine is low on CPU cores. This will disable all background processes. Although it may limit Jarvis' ability to communicate offline, it will still be fully functional on voice commands.
+Jarvis is a heavy and processor intense package. To make sure the host machine doesn't suffer Jarvis' wrath, it runs on `LIMITED` mode if the machine is low on CPU cores. This will disable all background processes. Although it may limit Jarvis' ability to communicate offline, it will still be fully functional on voice commands _(except to set alarms and reminders as they require functional background processes)_.
 
 Currently, `Jarvis` can run only on Linux, macOS and Windows.
 
@@ -17,7 +17,7 @@ Tested on **macOS High Sierra, Mojave, Catalina, Big Sur, Monterey, Ventura** an
 ### Usage:
 - Jarvis works by automatically detecting the Operating System it is being run on.
 - Some key features require API keys, but they can be generated for free.
-> None of the features in Jarvis require subscriptions *
+> None of the features in Jarvis require paid subscriptions *
 
 #### Stability
 - There are broad exception clauses implemented to prevent Jarvis from crashing.
@@ -43,7 +43,11 @@ Jarvis' versioning follows the same pattern as python's. `major`, `minor` and `m
   3. Requires a password for authentication added to the env var `OFFLINE_PASS`. Defaults to `OfflineComm`
 
 ###### Conditional API Endpoints:
-Work In Progress....
+There are some conditional endpoints (`/surveillance` and `/investment`) in Jarvis API.
+<br>
+The availability of these endpoints depend on the environment variables setup in the host machine.
+<br>
+Please refer to the `Features` section in the readme document under the topic `API Features`
 
 #### [OS Agnostic Voice Model](https://github.com/thevickypedia/Jarvis/blob/master/jarvis/modules/audio/speech_synthesis.py)
 
