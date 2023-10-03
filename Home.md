@@ -134,7 +134,14 @@ curl -X POST \
 * Shutdown/restart the running device.
 * Respond to most basic conversations.
 
-- If anything apart from the above is requested, Jarvis uses google's `Places API` to match the requested phrase and suggest options. If the requested phrase doesn't resolve on `Places API`, it then uses google search engine parser to get results for the phrase. If anything beyond that, Jarvis will launch a Google search on your default browser.
+- If anything apart from the above is requested, Jarvis uses google's `Places API` to match the requested phrase and suggest options. If the requested phrase doesn't resolve on `Places API`, it then uses `ChatGPT` to respond (if APIKey is provided)
+
+#### Telegram API
+The telegram bot integration is implemented in two ways.
+1. Telegram Webhooks
+2. Telegram API polling
+
+Refer [telegram-webhook](https://github.com/thevickypedia/telegram-webhook) for more details.
 
 #### Investment Details:
 - Login to your Robinhood Web App
