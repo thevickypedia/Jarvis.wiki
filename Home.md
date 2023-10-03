@@ -138,10 +138,21 @@ curl -X POST \
 
 #### Telegram API
 The telegram bot integration is implemented in two ways.
-1. Telegram Webhooks
-2. Telegram API polling
+1. Telegram Webhooks - Requires a public URL backed by a reverse proxy such as [nginx](https://github.com/thevickypedia/expose) or ngrok(https://ngrok.com/)
+2. Telegram API polling - Uses long polling to check for any new events (messages)
+
+<details>
+<summary><strong>Why webhooks are preferred?</strong></summary>
+
+Since Jarvis is a CPU intense application, it is better to setup webhooks for telegram bot instead of using long polling.
+
+<p align="center">
+  <img src="https://github.com/thevickypedia/telegram-webhook/blob/main/images/telegram.gif?raw=true" width="500px" height="600px">
+</p>
 
 Refer [telegram-webhook](https://github.com/thevickypedia/telegram-webhook) for more details.
+
+</details>
 
 #### Investment Details:
 - Login to your Robinhood Web App
