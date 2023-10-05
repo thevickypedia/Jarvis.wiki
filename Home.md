@@ -141,8 +141,10 @@ The telegram bot integration is implemented in two ways.
 1. Telegram Webhooks - Requires a public URL backed by a reverse proxy such as [nginx](https://github.com/thevickypedia/expose) or ngrok(https://ngrok.com/)
 2. Telegram API polling - Uses long polling to check for any new events (messages)
 
+> By default, Jarvis will attempt to launch the Telegram API via webhooks, if there is an ngrok connection active.
+
 <details>
-<summary><strong>Why webhooks are preferred?</strong></summary>
+<summary><strong>Why webhooks are prioritized?</strong></summary>
 
 Since Jarvis is a CPU intense application, it is better to setup webhooks for telegram bot instead of using long polling.
 
