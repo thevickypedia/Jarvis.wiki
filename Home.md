@@ -146,7 +146,9 @@ The telegram bot integration is implemented in two ways.
 <details>
 <summary><strong>Why webhooks are prioritized?</strong></summary>
 
-Since Jarvis is a CPU intense application, it is better to setup webhooks for telegram bot instead of using long polling.
+- Since Jarvis is a CPU intense application, it is better to setup webhooks for telegram bot instead of using long polling.
+- This will also avoid spinning up a dedicated processes for Telegram API, since Jarvis API can handle webhooks.
+- Note that, the function of an API is a push model, and it is _almost_ always idle until an event is received.
 
 <p align="center">
   <img src="https://github.com/thevickypedia/telegram-webhook/blob/main/images/telegram.gif?raw=true" width="500px" height="600px">
