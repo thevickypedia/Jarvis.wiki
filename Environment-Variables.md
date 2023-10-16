@@ -66,9 +66,7 @@ Environment variables are loaded from a `.env` file and validated using `pydanti
 
 ### Logging
 > - Logs are stored in `*.log` files in the `logs` directory.
-<br>
 > - The logs are cleaned up based on the log retention time in env vars.
-<br>
 > - Log files are named after the process itself.
 - **DEBUG** - Boolean flag to enable debug level for logging. Defaults to `False`
 - **LOG_RETENTION** - Number of days to store the logs. Defaults to `10`
@@ -259,4 +257,4 @@ Environment variables are loaded from a `.env` file and validated using `pydanti
 ---
 
 ##### Custom Feature Flag
-- **AUTHOR_MODE** - Enables reverse proxy tunnel (to expose API endpoint), robinhood portfolio scan (every hour) and stock monitoring (every 15 minutes). Defaults to `False`
+- **AUTHOR_MODE** - Enables robinhood portfolio scan (every hour) and open-source stock monitoring (every 15 minutes). Defaults to `False`
