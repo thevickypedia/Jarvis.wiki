@@ -7,14 +7,14 @@
 Jarvis uses specific [keywords](https://github.com/thevickypedia/Jarvis/blob/master/jarvis/modules/conditions/keywords_base.py) to trigger the respective function which performs a specific task. It is not 100% foolproof but most of the common errors are caught and responses are configured accordingly.
 If there are any unexpected exceptions please [raise an issue](https://github.com/thevickypedia/Jarvis/issues/new/choose).
 
-### Restrictions:
+### Restrictions
 Jarvis is a heavy and processor intense package. To make sure the host machine doesn't suffer Jarvis' wrath, it runs on `LIMITED` mode if the machine is low on CPU cores. This will disable all background processes. Although it may limit Jarvis' ability to communicate offline, it will still be fully functional on voice commands _(except to set alarms and reminders as they require functional background processes)_.
 
 Currently, `Jarvis` can run only on Linux, macOS and Windows.
 
 Tested on **macOS High Sierra and later**, **Windows 10** and **Ubuntu 22.0 LTS**
 
-### Usage:
+### Usage
 - Jarvis works by automatically detecting the Operating System it is being run on.
 - Some key features require API keys, but they can be generated for free.
 - None of the features in Jarvis require paid subscriptions.
@@ -31,7 +31,7 @@ Jarvis' versioning follows the same pattern as python's. `major`, `minor` and `m
 - Minor version change (eg: 1.2 to 1.3) means the changes have considerable enhancements/feature updates or a break-fix on a single feature.
 - Micro version change (eg: 1.2 to 1.2.4) means the changes have very little enhancements/feature updates or improvement on a single feature.
 
-#### Offline Communication with Jarvis:
+#### Offline Communication with Jarvis
 - [`TelegramBot`](https://telegram.org/)
   1. A `Telegram` bot has to be created using `BotFather`
   2. Token has to be added to the env var `BOT_TOKEN`
@@ -43,7 +43,7 @@ Jarvis' versioning follows the same pattern as python's. `major`, `minor` and `m
   2. Requires a port number added to the env var `OFFLINE_PORT`. Defaults to `4483`
   3. Requires a password for authentication added to the env var `OFFLINE_PASS`. Defaults to `OfflineComm`
 
-###### Conditional API Endpoints:
+###### Conditional API Endpoints
 There are some conditional endpoints (`/surveillance` and `/investment`) in Jarvis API.
 <br>
 The availability of these endpoints depend on the environment variables setup in the host machine.
@@ -86,7 +86,7 @@ curl -X POST \
 </details>
 
 ### [Feature](https://github.com/thevickypedia/Jarvis/wiki/Features) Specific Gotchas
-#### Investment Details:
+#### Investment Details
 - Login to your Robinhood Web App
 - Go to Account -> Settings or click [me](https://robinhood.com/account/settings)
 - Turn on Two-Factor Authentication
