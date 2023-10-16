@@ -269,7 +269,7 @@ if __name__ == '__main__':
 ---
 
 ##### API Features
-- **ROBINHOOD_ENDPOINT_AUTH** - Authentication token to access the robinhood portfolio which is generated every hour.
+- **ROBINHOOD_ENDPOINT_AUTH** - Authentication token to access the robinhood portfolio which is generated every hour. _(only available when `author_mode` is enabled)_
 - **SURVEILLANCE_ENDPOINT_AUTH** - Token to access webcam live feed via Jarvis API.
 - **SURVEILLANCE_SESSION_TIMEOUT** - Session time out for `/surveillance`. Defaults to 300 seconds.
 - **STOCK_MONITOR_API** - API key(s) to skip OTP validation for `/stock-monitor` endpoint.
