@@ -1,4 +1,4 @@
-## Home Automation
+## Overview
 Jarvis offers a lot of home automation with `yaml` file mappings.
 
 > All the home automation tasks are 100% optional<br>
