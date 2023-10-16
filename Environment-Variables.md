@@ -2,9 +2,6 @@ Environment variables are loaded from a `.env` file and validated using `pydanti
 
 > All environment variables are optional and most of them are feature specific
 
-> Logs are stored in `*.log` files in the `logs` directory. The logs are cleaned up based on the log retention time in env vars.
-> Log files are named after the process itself.
-
 ### Primary
 - **ROOT_PASSWORD** - System password to get the system vitals and run other `sudo` commands. (_mandatory for `Linux`_)
 - **NAME** - Name which Jarvis should address the user by. Defaults to `Vignesh`
@@ -68,6 +65,11 @@ Environment variables are loaded from a `.env` file and validated using `pydanti
 ---
 
 ### Logging
+> - Logs are stored in `*.log` files in the `logs` directory.
+<br>
+> - The logs are cleaned up based on the log retention time in env vars.
+<br>
+> - Log files are named after the process itself.
 - **DEBUG** - Boolean flag to enable debug level for logging. Defaults to `False`
 - **LOG_RETENTION** - Number of days to store the logs. Defaults to `10`
 
