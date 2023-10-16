@@ -20,18 +20,18 @@ Tested on **macOS High Sierra and later**, **Windows 10** and **Ubuntu 22.0 LTS*
 - None of the features in Jarvis require paid subscriptions.
 > **Features that require API keys are available only based on their hardware availability
 
-#### Stability
+### Stability
 - There are broad exception clauses implemented to prevent Jarvis from crashing.
 - To make sure Jarvis is always connected to the internet, it runs a [connection checker](https://github.com/thevickypedia/Jarvis/blob/master/jarvis/executors/connection.py) in the background.
 - The connection checker uses a built-in [OS-agnostic module](https://github.com/thevickypedia/pywifi-controls) to enable Wi-Fi and connect to a given SSID (stored as env vars).
 
-#### Versioning
+### Versioning
 Jarvis' versioning follows the same pattern as python's. `major`, `minor` and `micro`
 - Major version change (eg: 1.* to 2.*) means there are major changes (requires an immediate update)
 - Minor version change (eg: 1.2 to 1.3) means the changes have considerable enhancements/feature updates or a break-fix on a single feature.
 - Micro version change (eg: 1.2 to 1.2.4) means the changes have very little enhancements/feature updates or improvement on a single feature.
 
-#### Offline Communication with Jarvis
+### Offline Communication with Jarvis
 - [`TelegramBot`](https://telegram.org/)
   1. A `Telegram` bot has to be created using `BotFather`
   2. Token has to be added to the env var `BOT_TOKEN`
@@ -50,7 +50,7 @@ The availability of these endpoints depend on the environment variables setup in
 <br>
 Please refer to the `Features` section in the readme document under the topic `API Features`
 
-#### [OS Agnostic Voice Model](https://github.com/thevickypedia/Jarvis/blob/master/jarvis/modules/audio/speech_synthesis.py)
+### [OS Agnostic Voice Model](https://github.com/thevickypedia/Jarvis/blob/master/jarvis/modules/audio/speech_synthesis.py)
 
 If the `LIMITED` mode is disabled, Jarvis will automatically try to launch `speech-synthesis` in a docker container.
 > If this launch fails or the `SPEECH_SYNTHESIS_TIMEOUT` is set to `0`, this part will be skipped
