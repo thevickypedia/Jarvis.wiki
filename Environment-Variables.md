@@ -1,6 +1,6 @@
 Environment variables are loaded from a `.env` file and validated using `pydantic`
 
-> All environment variables are optional and most of them are feature specific
+> All environment variables are optional and _almost all_ of them are feature specific
 
 ### Primary
 - **ROOT_PASSWORD** - System password to get the system vitals and run other `sudo` commands. (_mandatory for `Linux`_)
