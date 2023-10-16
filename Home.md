@@ -31,7 +31,7 @@ Jarvis' versioning follows the same pattern as python's. `major`, `minor` and `m
 - Minor version change (eg: 1.2 to 1.3) means the changes have considerable enhancements/feature updates or a break-fix on a single feature.
 - Micro version change (eg: 1.2 to 1.2.4) means the changes have very little enhancements/feature updates or improvement on a single feature.
 
-### Offline Communication with Jarvis
+### Offline Communication
 - [`TelegramBot`](https://telegram.org/)
   1. A `Telegram` bot has to be created using `BotFather`
   2. Token has to be added to the env var `BOT_TOKEN`
