@@ -17,7 +17,7 @@ Should privacy be a concern?
 ## FAQs
 ### Installation issues?
 
-- By far Windows Operating Systems has the most unstable installation process (especially because `dlib` it relies on Clang tools for Windows)
+- By far Windows Operating Systems has the most unstable installation process (especially because `dlib` relies on Clang tools for Windows)
 - To make it easier for first time users, the [`install.sh`](https://github.com/thevickypedia/Jarvis/blob/master/jarvis/lib/install.sh) shows the pre-reqs before installation begins. Please do not skip it.
 - Make sure `VisualStudio C++ BuildTools` are installed completely.
 - While installing `VisualStudio C++ BuildTools` make sure the following components are checked:
