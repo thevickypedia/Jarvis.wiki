@@ -206,4 +206,3 @@ Environment variables are loaded from a `.env` file and validated using `pydanti
 
 **Custom Feature Flag**
 - **AUTHOR_MODE** - Enables reverse proxy tunnel (to expose API endpoint), robinhood portfolio scan (every hour) and stock monitoring (every 15 minutes). Defaults to `False`
-
