@@ -1,6 +1,27 @@
 Environment variables are loaded from a `.env` file and validated using `pydantic`
 
-> All environment variables are optional and _almost all_ of them are feature specific
+> All environment variables are optional and _almost all_ of them are feature specific<br>
+> Jarvis supports custom filename for `.env` file source.<br>
+> All environment variables are case insensitive.
+
+<details>
+<summary><strong>How to use a custom filename for environment variables?</strong></summary>
+
+Jarvis can use any file as source for environment variables, provided that the filename is set as an env var before importing `jarvis`
+
+**Example**
+
+```python
+import os
+
+os.environ['env_file'] = "custom.txt"
+
+import jarvis
+
+if __name__ == '__main__':
+    jarvis.start()
+```
+</details>
 
 ### Primary
 - **ROOT_PASSWORD** - System password to get the system vitals and run other `sudo` commands. (_mandatory for `Linux`_)
@@ -65,9 +86,9 @@ Environment variables are loaded from a `.env` file and validated using `pydanti
 ---
 
 ### Logging
-> - Logs are stored in `*.log` files in the `logs` directory.
-> - The logs are cleaned up based on the log retention time in env vars.
-> - Log files are named after the process itself.
+> Logs are stored in `*.log` files in the `logs` directory.<br>
+> Log files are cleaned up based on the `log_retention` time (in days) in env vars.<br>
+> Log files are named after the process itself.
 - **DEBUG** - Boolean flag to enable debug level for logging. Defaults to `False`
 - **LOG_RETENTION** - Number of days to store the logs. Defaults to `10`
 
@@ -92,7 +113,7 @@ Environment variables are loaded from a `.env` file and validated using `pydanti
 
 ---
 
-##### Places around
+##### Near by locations/landmarks
 - **MAPS_API** - API Key for maps from [Google](https://developers.google.com/maps/documentation/maps-static/get-api-key)
 
 ---
