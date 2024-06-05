@@ -18,4 +18,4 @@
 
 ### [Lookback](https://github.com/thevickypedia/Jarvis/wiki/Lookback)
 
-### [Transformer - AI Features](https://github.com/thevickypedia/Jarvis/wiki/Transformer)
+### [Transformer - AI Integration](https://github.com/thevickypedia/Jarvis/wiki/Transformer)
