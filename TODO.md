@@ -1,9 +1,3 @@
-### Private
-
-- Setup ntfy notifications for daily schedule
-
-### Public
-
 #### Bug:
 - Two tasks at the same time, only the first one gets executed (probably introduced by async?)
 
