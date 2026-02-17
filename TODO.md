@@ -10,6 +10,7 @@
 #### Feature:
 - Add an include and exclude section in `keywords.yaml` file
     - Condition mapping should check inclusions and exclusions before func assignment
+- Build a smart keyword classifier
 
 #### Performance:
 - Dockerize Jarvis
